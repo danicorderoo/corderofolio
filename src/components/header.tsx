@@ -9,16 +9,6 @@ type NavLinkProps = PropsWithChildren<{
 
 export default function Header() {
     const [isOpen, setIsOpen] = useState(false);
-    const [scrolled, setScrolled] = useState(false);
-
-    useEffect(() => {
-        const handleScroll = () => {
-            setScrolled(window.scrollY > 10);
-        };
-
-        window.addEventListener("scroll", handleScroll);
-        return () => window.removeEventListener("scroll", handleScroll);
-    }, []);
 
     const closeMenu = () => setIsOpen(false);
 
@@ -26,8 +16,7 @@ export default function Header() {
         <header
             data-aos="fade-down"
             data-aos-delay="100"
-            className={`sticky top-0 left-0 right-0 z-50 flex items-center justify-between w-full bg-[#111111] h-16 px-4 sm:px-8 md:px-20 py-2 text-white transition-all duration-300 ${scrolled ? "shadow-lg" : ""
-                }`}
+            className={`sticky top-0 left-0 right-0 z-50 flex items-center justify-between w-full bg-[#111111] h-16 px-4 sm:px-8 md:px-20 py-2 text-white transition-all duration-300}`}
         >
             {/* Logo */}
             <Link href={"/"} className="z-50">
