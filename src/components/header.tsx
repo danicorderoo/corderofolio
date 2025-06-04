@@ -11,16 +11,15 @@ export default function Header() {
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
 
-    // Efecto para detectar scroll y cambiar estilo
     useEffect(() => {
         const handleScroll = () => {
             setScrolled(window.scrollY > 10);
         };
+
         window.addEventListener("scroll", handleScroll);
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
-    // Cerrar menú al hacer clic en un enlace
     const closeMenu = () => setIsOpen(false);
 
     return (
@@ -35,7 +34,7 @@ export default function Header() {
                 <h1 className="text-xl font-bold">Daniel Cordero</h1>
             </Link>
 
-            {/* Menú Desktop (visible en md+) */}
+            {/* Menú Desktop */}
             <div className="hidden md:flex items-center gap-6 lg:gap-10">
                 <NavLink href="#hello" onClick={closeMenu}>
                     Home
@@ -55,33 +54,24 @@ export default function Header() {
                 </Link>
             </div>
 
-            {/* Botón Hamburguesa (visible en móvil) */}
+            {/* Botón Hamburguesa - Solución 2: Usar opacity en lugar de translate inicial */}
             <button
                 className="md:hidden z-50 p-2 focus:outline-none"
                 onClick={() => setIsOpen(!isOpen)}
                 aria-label="Toggle menu"
             >
                 <div className="w-6 flex flex-col gap-1.5">
-                    <span
-                        className={`h-0.5 bg-white transition-all duration-300 ${isOpen ? "rotate-45 translate-y-2" : ""
-                            }`}
-                    ></span>
-                    <span
-                        className={`h-0.5 bg-white transition-all duration-300 ${isOpen ? "opacity-0" : "opacity-100"
-                            }`}
-                    ></span>
-                    <span
-                        className={`h-0.5 bg-white transition-all duration-300 ${isOpen ? "-rotate-45 -translate-y-2" : ""
-                            }`}
-                    ></span>
+                    <span className={`h-0.5 bg-white transition-all duration-300 ${isOpen ? "rotate-45 translate-y-2" : ""}`}></span>
+                    <span className={`h-0.5 bg-white transition-all duration-300 ${isOpen ? "opacity-0" : "opacity-100"}`}></span>
+                    <span className={`h-0.5 bg-white transition-all duration-300 ${isOpen ? "-rotate-45 -translate-y-2" : ""}`}></span>
                 </div>
             </button>
 
-            {/* Menú Mobile (aparece cuando isOpen = true) */}
+            {/* Menú Mobile - Solución 3: Usar opacity y visibility para evitar glitch */}
             <div
-                className={`fixed md:hidden inset-0 bg-[#111111] flex flex-col items-center justify-center gap-8 text-2xl transition-all duration-300 ${isOpen ? "translate-y-0" : "-translate-y-full"
+                className={`fixed md:hidden inset-0 bg-[#111111] flex flex-col items-center justify-center gap-8 text-2xl transition-all duration-300 ${isOpen ? "opacity-100 visible translate-y-0" : "opacity-0 invisible -translate-y-4"
                     }`}
-                style={{ marginTop: "4rem" }}
+                style={{ marginTop: "4rem", pointerEvents: isOpen ? "auto" : "none" }}
             >
                 <NavLink href="#hello" onClick={closeMenu} mobile>
                     Home
