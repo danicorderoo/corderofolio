@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { useState, useEffect, PropsWithChildren, MouseEventHandler } from "react";
+import { useState, PropsWithChildren, MouseEventHandler } from "react";
 
 type NavLinkProps = PropsWithChildren<{
     href: string;
