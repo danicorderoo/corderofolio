@@ -3,7 +3,7 @@ import Image from 'next/image';
 
 export default function Hello() {
     return (
-        <div data-aos="fade-up" data-aos-delay="100" className="flex items-center justify-center h-[90vh] w-full">
+        <div data-aos="fade-up" data-aos-delay="50" className="flex items-center justify-center h-[90vh] w-full">
             <div className="flex flex-col gap-3 items-start justify-center w-1/2 h-full bg-[#111111] px-20 py-10">
                 <p className="text-normal text-white">HELLO, I AM</p>
                 <h1 className="text-5xl font-bold text-white">Daniel Cordero</h1>
