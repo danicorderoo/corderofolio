@@ -1,5 +1,11 @@
 import Link from "next/link";
-import { useState, useEffect } from "react";
+import { useState, useEffect, PropsWithChildren, MouseEventHandler } from "react";
+
+type NavLinkProps = PropsWithChildren<{
+    href: string;
+    onClick: MouseEventHandler<HTMLAnchorElement>;
+    mobile?: boolean;
+}>;
 
 export default function Header() {
     const [isOpen, setIsOpen] = useState(false);
@@ -98,8 +104,7 @@ export default function Header() {
     );
 }
 
-// Componente auxiliar para los enlaces de navegación
-function NavLink({ href, onClick, children, mobile = false }) {
+function NavLink({ href, onClick, children, mobile = false }: NavLinkProps) {
     return (
         <Link
             href={href}
