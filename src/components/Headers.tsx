@@ -7,7 +7,7 @@ type NavLinkProps = PropsWithChildren<{
     mobile?: boolean;
 }>;
 
-export default function Header() {
+export default function Headers() {
     const [isOpen, setIsOpen] = useState(false);
 
     const closeMenu = () => setIsOpen(false);

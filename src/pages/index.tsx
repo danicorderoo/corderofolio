@@ -1,10 +1,7 @@
 import Image from "next/image";
 import { Geist, Geist_Mono } from "next/font/google";
-import About from "@/components/About";
-import Contact from "@/components/Contact";
-import Header from "../components/Header";
-import Project from "@/components/Project";
-import Hello from "@/components/Hello";
+import { Hello, About, Contact, Headers, Project } from "@/components";
+
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -21,7 +18,7 @@ export default function Home() {
     <div
       className={`${geistSans.className} ${geistMono.className} scroll-smooth flex flex-col items-center justify-items-start min-h-screen font-[family-name:var(--font-geist-sans)] bg-[#111111]`}
     >
-      <Header />
+      <Headers />
       <main className="flex flex-col bg-[#111111] w-full">
         <Hello />
         <About />
