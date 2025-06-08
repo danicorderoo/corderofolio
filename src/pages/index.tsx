@@ -1,7 +1,5 @@
-import Image from "next/image";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Home, About, Contact, Headers, Project, Footers } from "@/components";
-
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
