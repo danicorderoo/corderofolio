@@ -18,18 +18,20 @@ function CardAbout({ image, link, text, title }: CardProjectProps) {
                     <Image
                         src={image}
                         alt={title}
-                        className='w-12 h-12 md:w-14 md:h-14 object-contain'
+                        width={300}
+                        height={80}
+                        className='rounded-lg h-40 w-full'
                     />
                 </div>
             )}
 
-            <h3 className='text-lg md:text-xl font-semibold text-center'>{title}</h3>
+            <h3 className='text-lg md:text-xl font-semibold text-center md:text-left'>{title}</h3>
 
-            <p className='text-sm md:text-base text-gray-300 text-center'>
+            <p className='text-sm md:text-base text-gray-300 text-center md:text-left'>
                 {text}
             </p>
 
-            <div className='mt-auto pt-2 md:pt-4 flex justify-center'>
+            <div className='mt-auto pt-2 md:pt-4 flex justify-center md:justify-start'>
                 <Link
                     href={link}
                     className='flex w-fit gap-2 items-center hover:underline underline-black group text-sm md:text-base'

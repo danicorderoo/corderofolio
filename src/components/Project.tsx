@@ -12,10 +12,15 @@ const Project = () => {
                 <h4 className='text-lg md:text-xl text-cyan-700 font-medium'>MY Cases</h4>
             </div>
 
-            <div className='flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4 w-full max-w-6xl'>
+            <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full max-w-6xl mx-auto justify-items-center'>
                 {DATA_PROJECTS.map((item) => {
                     return (
-                        <div key={item.key} data-aos="flip-down" data-aos-delay={item.key * 100} className='w-full sm:w-[45%] lg:w-[30%] flex justify-center'>
+                        <div
+                            key={item.key}
+                            data-aos="flip-down"
+                            data-aos-delay={item.key * 100}
+                            className='h-full flex'
+                        >
                             <CardProject
                                 key={item.key}
                                 image={item.image}
