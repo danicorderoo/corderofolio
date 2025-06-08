@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Spline from "@splinetool/react-spline";
 
-export default function Hello() {
+export default function Home() {
     return (
         <div
             id="hello"
