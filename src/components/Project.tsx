@@ -1,0 +1,34 @@
+import React from 'react'
+import CardProject from './CardProject'
+import { DATA_PROJECTS } from "@/utils/data"
+const Project = () => {
+    return (
+        <div
+            id="projects"
+            className='flex flex-col items-center justify-center gap-10 w-full p-4 md:p-10 min-h-[90vh]'
+        >
+            <div className='flex flex-col gap-2 items-center justify-center text-center px-4'>
+                <h1 className='text-2xl sm:text-3xl md:text-4xl text-white font-bold tracking-widest'>PORTFOLIO</h1>
+                <h4 className='text-lg md:text-xl text-cyan-700 font-medium'>MY Cases</h4>
+            </div>
+
+            <div className='flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4 w-full max-w-6xl'>
+                {DATA_PROJECTS.map((item) => {
+                    return (
+                        <div key={item.key} data-aos="flip-down" data-aos-delay={item.key * 100} className='w-full sm:w-[45%] lg:w-[30%] flex justify-center'>
+                            <CardProject
+                                key={item.key}
+                                image={item.image}
+                                link={item.link}
+                                text={item.text}
+                                title={item.title}
+                            />
+                        </div>
+                    )
+                })}
+            </div>
+        </div>
+    )
+}
+
+export default Project

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from 'next/image';
+import Spline from "@splinetool/react-spline";
 
 export default function Hello() {
     return (
@@ -7,7 +7,7 @@ export default function Hello() {
             id="hello"
             data-aos="fade-up"
             data-aos-delay="50"
-            className="flex flex-col lg:flex-row items-center justify-center min-h-screen w-full"
+            className="flex flex-col lg:flex-row items-center justify-center min-h-[90vh] w-full"
         >
             {/* Contenedor de texto - ahora full width en móvil, mitad en desktop */}
             <div className="flex flex-col gap-3 items-start justify-center w-full lg:w-1/2 h-full bg-[#111111] px-6 py-10 sm:px-12 md:px-20 lg:py-20">
@@ -28,14 +28,10 @@ export default function Hello() {
             </div>
 
             {/* Contenedor de imagen - oculto en móvil si es necesario, o ajustado */}
-            <div className="flex flex-col items-center justify-center w-full lg:w-1/2 h-full p-10">
-                <div className="relative w-full max-w-md h-64 md:h-80 lg:h-96">
-                    <Image
-                        src={"next.svg"}
-                        alt="Daniel Cordero - Developer"
-                        fill
-                        className="object-contain"
-                        priority
+            <div className="relative flex flex-col items-center justify-center w-full h-full p-10">
+                <div className="absolute  w-full">
+                    <Spline
+                        scene="https://prod.spline.design/1ASrxNnK2mKL0ezY/scene.splinecode"
                     />
                 </div>
             </div>
