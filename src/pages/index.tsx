@@ -2,7 +2,7 @@ import Image from "next/image";
 import { Geist, Geist_Mono } from "next/font/google";
 import About from "@/components/About";
 import Contact from "@/components/Contact";
-import Header from "@/components/Header";
+import Header from "../components/Header";
 import Project from "@/components/Project";
 import Hello from "@/components/Hello";
 
