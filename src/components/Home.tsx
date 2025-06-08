@@ -28,8 +28,8 @@ export default function Home() {
             </div>
 
             {/* Contenedor de imagen - oculto en móvil si es necesario, o ajustado */}
-            <div className="relative flex flex-col items-center justify-center w-full h-full p-10">
-                <div className="absolute  w-full">
+            <div className="relative flex flex-col items-center justify-center w-full lg:w-1/2 h-full p-10">
+                <div className="absolute w-full h-[75vh]">
                     <Spline
                         scene="https://prod.spline.design/1ASrxNnK2mKL0ezY/scene.splinecode"
                     />
