@@ -1,5 +1,8 @@
 import Link from "next/link";
 import { useState, PropsWithChildren, MouseEventHandler } from "react";
+import { useTranslation } from '../hooks/useTranslation';
+import { getProjectsData } from "@/utils/data";
+import { useLanguage } from "@/context/LanguageContext";
 
 type NavLinkProps = PropsWithChildren<{
     href: string;
@@ -8,7 +11,10 @@ type NavLinkProps = PropsWithChildren<{
 }>;
 
 export default function Headers() {
+    const { data } = getProjectsData();
     const [isOpen, setIsOpen] = useState(false);
+    const { t } = useTranslation();
+    const { lang, toggleLanguage } = useLanguage();
 
     const closeMenu = () => setIsOpen(false);
 
@@ -20,30 +26,40 @@ export default function Headers() {
         >
             {/* Logo */}
             <Link href={"/"} className="z-50">
-                <h1 className="text-xl font-bold">Daniel Cordero</h1>
+                <h1 className="text-xl font-bold">{data.name}</h1>
             </Link>
 
             {/* Menú Desktop */}
-            <div className="hidden md:flex items-center gap-6 lg:gap-10">
+            <div className="hidden md:flex items-center gap-4 lg:gap-8">
                 <NavLink href="#hello" onClick={closeMenu}>
-                    Home
+                    {t?.header?.home}
                 </NavLink>
                 <NavLink href="#about" onClick={closeMenu}>
-                    About me
+                    {t?.header?.about}
                 </NavLink>
                 <NavLink href="#projects" onClick={closeMenu}>
-                    Projects
+                    {t?.header?.projects}
                 </NavLink>
+
+                {/* Botón de cambio de idioma */}
+                <button
+                    onClick={toggleLanguage}
+                    className="px-3 py-1 text-sm rounded-md bg-gray-800 hover:bg-gray-700 transition-colors"
+                    aria-label={lang === 'es' ? 'Switch to English' : 'Cambiar a español'}
+                >
+                    {lang === 'es' ? 'EN' : 'ES'}
+                </button>
+
                 <Link
                     href="#contact"
                     className="hover:text-white transition-all duration-300 rounded-full px-6 py-2 text-sm lg:px-8 lg:py-2 lg:text-base bg-cyan-700 hover:bg-cyan-600"
                     onClick={closeMenu}
                 >
-                    Contact me
+                    {t?.buttons?.contactMe}
                 </Link>
             </div>
 
-            {/* Botón Hamburguesa - Solución 2: Usar opacity en lugar de translate inicial */}
+            {/* Botón Hamburguesa */}
             <button
                 className="md:hidden z-50 p-2 focus:outline-none"
                 onClick={() => setIsOpen(!isOpen)}
@@ -56,27 +72,39 @@ export default function Headers() {
                 </div>
             </button>
 
-            {/* Menú Mobile - Solución 3: Usar opacity y visibility para evitar glitch */}
+            {/* Menú Mobile */}
             <div
                 className={`fixed md:hidden inset-0 bg-[#111111] flex flex-col items-center justify-center gap-8 text-2xl transition-all duration-300 ${isOpen ? "opacity-100 visible translate-y-0" : "opacity-0 invisible -translate-y-4"
                     }`}
                 style={{ marginTop: "4rem", pointerEvents: isOpen ? "auto" : "none" }}
             >
                 <NavLink href="#hello" onClick={closeMenu} mobile>
-                    Home
+                    {t?.header?.home}
                 </NavLink>
                 <NavLink href="#about" onClick={closeMenu} mobile>
-                    About me
+                    {t?.header?.about}
                 </NavLink>
                 <NavLink href="#projects" onClick={closeMenu} mobile>
-                    Projects
+                    {t?.header?.projects}
                 </NavLink>
+
+                {/* Botón de idioma en móvil */}
+                <button
+                    onClick={() => {
+                        toggleLanguage();
+                        closeMenu();
+                    }}
+                    className="px-6 py-2 text-lg rounded-md bg-gray-800 hover:bg-gray-700 transition-colors"
+                >
+                    {lang === 'es' ? 'English' : 'Español'}
+                </button>
+
                 <Link
                     href="#contact"
                     className="hover:text-white transition-all duration-300 rounded-full px-10 py-3 bg-cyan-700 hover:bg-cyan-600 text-lg"
                     onClick={closeMenu}
                 >
-                    Contact me
+                    {t?.buttons?.contactMe}
                 </Link>
             </div>
         </header>

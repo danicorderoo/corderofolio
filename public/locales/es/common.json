@@ -1,0 +1,76 @@
+{
+  "header": {
+    "home": "Inicio",
+    "about": "Sobre mí",
+    "projects": "Proyectos",
+    "contact": "Contacto"
+  },
+  "buttons": {
+    "seeMore": "Ver más",
+    "contactMe": "Contáctame",
+    "sayHello": "¡Di Hola!",
+    "seeProject": "Ver Proyecto"
+  },
+  "about": {
+    "section": {
+      "title": "MIS COMPETENCIAS",
+      "subtitle": "Servicios profesionales"
+    },
+    "frontend": {
+      "title": "FRONT-END",
+      "text": "Desarrollo interfaces interactivas y responsive con React, Next.js y Tailwind CSS. Creo experiencias de usuario fluidas con componentes reutilizables y optimizados para rendimiento."
+    },
+    "backend": {
+      "title": "BACK-END",
+      "text": "Construyo APIs robustas y escalables con Node.js, NestJS y bases de datos SQL/NoSQL. Endpoints RESTful y microservicios eficientes."
+    },
+    "wordpress": {
+      "title": "WORDPRESS",
+      "text": "Desarrollo temas personalizados y plugins para WordPress. Optimizo sitios para SEO, velocidad y seguridad, integrando soluciones e-commerce con WooCommerce."
+    }
+  },
+  "projects": {
+    "section": {
+      "title": "PORTAFOLIO",
+      "subtitle": "Proyectos Destacados"
+    },
+    "real_seguros": {
+      "title": "Real Seguros",
+      "text": "Plataforma de cotización de seguros desarrollada con React y Node.js. Comparador de pólizas en tiempo real."
+    },
+    "viveplus": {
+      "title": "VivePlus",
+      "text": "Aplicación de bienestar corporativo construida con Next.js. Ofrece catálogo de servicios de salud, programación de seguros."
+    },
+    "the_sims": {
+      "title": "The Sims Stations",
+      "text": "Interfaz interactiva para fans de The Sims que muestra distintas escemas isometricas dependiendo de las estaciones que se crearon con Spline."
+    }
+  },
+  "contact": {
+    "section": {
+      "title": "CONTACTO",
+      "subtitle": "Hablemos"
+    },
+    "whatsapp": {
+      "title": "WHATSAPP",
+      "text": "¿Consultas rápidas? Escríbeme por WhatsApp y te responderé en menos de 24h.",
+      "cta": "Enviar mensaje directo"
+    },
+    "email": {
+      "title": "EMAIL",
+      "text": "Si prefieres una comunicación más formal o necesitas enviar archivos/detalles de proyecto, este es el mejor canal.",
+      "cta": "Escribir correo"
+    },
+    "linkedin": {
+      "title": "LINKEDIN",
+      "text": "Conectemos profesionalmente. Veamos cómo puedo aportar a tus proyectos.",
+      "cta": "Visitar perfil"
+    }
+  },
+  "home": {
+    "greeting": "HOLA, SOY",
+    "title": "Desarrollador WeD",
+    "description": "Desarrollador Full Stack con 3+ años de experiencia en JavaScript, React, Node.js y Next.js, especializado en crear aplicaciones web escalables, interfaces responsivas (UI/SPA) y backends eficientes con bases de datos SQL/NoSQL. Dominio de tecnologías como NestJS, Next, Remix y Tailwind CSS, y experiencia trabajando en equipos ágiles (SCRUM). Apasionado por soluciones tecnológicas robustas y de alta calidad."
+  }
+}

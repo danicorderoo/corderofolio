@@ -4,10 +4,10 @@ import Link from 'next/link';
 
 interface CardProjectProps {
     image: string,
-    title: string,
-    text: string,
+    title: string | undefined,
+    text: string | undefined,
     link: string,
-    cta: string
+    cta: string | undefined
 }
 
 function CardContact({ image, link, cta, text, title }: CardProjectProps) {

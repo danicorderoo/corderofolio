@@ -4,6 +4,7 @@ import 'aos/dist/aos.css'
 import AOS from 'aos'
 import { useEffect } from 'react'
 import AnimatedCursor from "react-animated-cursor";
+import { LanguageProvider } from "@/context/LanguageContext";
 
 export default function App({ Component, pageProps }: AppProps) {
   useEffect(() => {
@@ -13,8 +14,10 @@ export default function App({ Component, pageProps }: AppProps) {
     })
   }, [])
 
-  return <>
-    <AnimatedCursor color='0,117,149' />
-    <Component {...pageProps} />
-  </>
+  return <div className="bg-[#111111]">
+    <LanguageProvider>
+      <AnimatedCursor color='0,117,149' />
+      <Component {...pageProps} />
+    </LanguageProvider>
+  </div>
 }
