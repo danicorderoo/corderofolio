@@ -1,5 +1,5 @@
 import { Geist, Geist_Mono } from "next/font/google";
-import { Home, About, Contact, Headers, Project, Footers, Skills } from "@/components";
+import { Home, About, Contact, Headers, Project, Footers } from "@/components";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -20,7 +20,6 @@ export default function App() {
       <main className="flex flex-col bg-[#111111] w-full">
         <Home />
         <About />
-        <Skills />
         <Project />
         <Contact />
       </main>

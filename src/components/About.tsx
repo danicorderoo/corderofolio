@@ -2,6 +2,7 @@ import React from 'react'
 import CardAbout from './CardAbout'
 import { useTranslation } from '@/hooks/useTranslation';
 import { useTranslatedData } from '@/utils/data';
+import Skills from './Skills';
 
 
 const About = () => {
@@ -18,13 +19,13 @@ const About = () => {
                 <h4 className='text-lg md:text-xl text-cyan-700 font-medium'>{t.about.section.subtitle}</h4>
             </div>
 
-            <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full max-w-6xl mx-auto justify-items-center'>
+            <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full max-w-6xl mx-auto place-items-center'>
                 {DATA_ABOUTS.map((item, key) => (
                     <div
                         key={key}
                         data-aos="flip-down"
                         data-aos-delay={item.key * 100}
-                        className='h-full flex'
+                        className='h-full w-full flex justify-center' // Añadido w-full y justify-center
                     >
                         <CardAbout
                             image={item.image}
@@ -35,6 +36,7 @@ const About = () => {
                     </div>
                 ))}
             </div>
+            <Skills />
         </div>
     )
 }
