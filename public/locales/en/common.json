@@ -72,5 +72,9 @@
     "greeting": "HI, I'M",
     "title": "Web Developer",
     "description": "Full Stack Developer with 3+ years of experience in JavaScript, React, Node.js and Next.js, specializing in creating scalable web applications, responsive interfaces (UI/SPA) and efficient backends with SQL/NoSQL databases. Proficient in technologies like NestJS, Next, Remix and Tailwind CSS, with experience working in agile teams (SCRUM). Passionate about robust, high-quality technological solutions."
+  },
+  "generic": {
+    "experience": "Experience",
+    "years": "Years"
   }
 }

@@ -7,3 +7,4 @@ export { default as Project } from "./Project";
 export { default as Contact } from "./Contact";
 export { default as CardContact } from "./CardContact";
 export { default as Footers } from "./Footers";
+export { default as Skills } from "./Skills";

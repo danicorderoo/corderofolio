@@ -73,6 +73,10 @@ type TranslationKeys = {
       cta: string;
     };
   };
+  generic: {
+    experience: string;
+    years: string;
+  };
 };
 
 declare module "i18n" {

@@ -70,7 +70,11 @@
   },
   "home": {
     "greeting": "HOLA, SOY",
-    "title": "Desarrollador WeD",
+    "title": "Desarrollador Web",
     "description": "Desarrollador Full Stack con 3+ años de experiencia en JavaScript, React, Node.js y Next.js, especializado en crear aplicaciones web escalables, interfaces responsivas (UI/SPA) y backends eficientes con bases de datos SQL/NoSQL. Dominio de tecnologías como NestJS, Next, Remix y Tailwind CSS, y experiencia trabajando en equipos ágiles (SCRUM). Apasionado por soluciones tecnológicas robustas y de alta calidad."
+  },
+  "generic": {
+    "experience": "Experiencia",
+    "years": "Años"
   }
 }

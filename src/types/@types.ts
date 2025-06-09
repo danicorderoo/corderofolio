@@ -3,5 +3,5 @@ export interface Skill {
   icon: React.ComponentType<{ className?: string }>;
   level: number;
   years?: number;
-  keywords?: string[];
+  keywords: string[];
 }
