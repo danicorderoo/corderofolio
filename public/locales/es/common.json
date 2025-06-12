@@ -1,7 +1,7 @@
 {
   "header": {
     "home": "Inicio",
-    "about": "Sobre mí",
+    "about": "Habilidades",
     "projects": "Proyectos",
     "contact": "Contacto"
   },
@@ -13,7 +13,7 @@
   },
   "about": {
     "section": {
-      "title": "MIS COMPETENCIAS",
+      "title": "HABILIDADES",
       "subtitle": "Servicios profesionales"
     },
     "frontend": {
@@ -71,10 +71,17 @@
   "home": {
     "greeting": "HOLA, SOY",
     "title": "Desarrollador Web",
-    "description": "Desarrollador Full Stack con 3+ años de experiencia en JavaScript, React, Node.js y Next.js, especializado en crear aplicaciones web escalables, interfaces responsivas (UI/SPA) y backends eficientes con bases de datos SQL/NoSQL. Dominio de tecnologías como NestJS, Next, Remix y Tailwind CSS, y experiencia trabajando en equipos ágiles (SCRUM). Apasionado por soluciones tecnológicas robustas y de alta calidad."
+    "description": "Con 3+ años de experiencia en JavaScript, React, Node.js y Next.js, especializado en crear aplicaciones web escalables, interfaces responsivas (UI/SPA) y backends eficientes con bases de datos SQL/NoSQL. Experiencia trabajando en equipos ágiles (SCRUM). Apasionado por soluciones tecnológicas robustas y de alta calidad."
   },
   "generic": {
     "experience": "Experiencia",
-    "years": "Años"
+    "years": "Años",
+    "skillLevel": {
+      "Expert": "Experto",
+      "Advanced": "Avanzado",
+      "Intermediate": "Intermedio",
+      "Basic": "Básico",
+      "Beginner": "Principiante"
+    }
   }
 }

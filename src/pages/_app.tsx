@@ -3,7 +3,6 @@ import type { AppProps } from "next/app";
 import 'aos/dist/aos.css'
 import AOS from 'aos'
 import { useEffect } from 'react'
-import AnimatedCursor from "react-animated-cursor";
 import { LanguageProvider } from "@/context/LanguageContext";
 
 export default function App({ Component, pageProps }: AppProps) {
@@ -16,7 +15,6 @@ export default function App({ Component, pageProps }: AppProps) {
 
   return <div className="bg-[#111111]">
     <LanguageProvider>
-      <AnimatedCursor color='0,117,149' />
       <Component {...pageProps} />
     </LanguageProvider>
   </div>

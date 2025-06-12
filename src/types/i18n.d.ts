@@ -76,6 +76,13 @@ type TranslationKeys = {
   generic: {
     experience: string;
     years: string;
+    skillLevel: {
+      Expert: string;
+      Advanced: string;
+      Intermediate: string;
+      Basic: string;
+      Beginner: string;
+    };
   };
 };
 

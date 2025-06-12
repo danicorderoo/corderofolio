@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { useState, PropsWithChildren, MouseEventHandler } from "react";
 import { useTranslation } from '../hooks/useTranslation';
-import { getProjectsData } from "@/utils/data";
 import { useLanguage } from "@/context/LanguageContext";
+import Image from 'next/image';
 
 type NavLinkProps = PropsWithChildren<{
     href: string;
@@ -11,33 +11,57 @@ type NavLinkProps = PropsWithChildren<{
 }>;
 
 export default function Headers() {
-    const { data } = getProjectsData();
     const [isOpen, setIsOpen] = useState(false);
     const { t } = useTranslation();
     const { lang, toggleLanguage } = useLanguage();
 
     const closeMenu = () => setIsOpen(false);
 
+const handleSmoothScroll = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    e.preventDefault();
+    closeMenu();
+    const element = document.getElementById(id);
+    if (element) {
+        const yOffset = -60; // Ajusta según la altura de tu header
+        const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+    }
+};
     return (
         <header
             data-aos="fade-down"
             data-aos-delay="100"
-            className={`sticky top-0 left-0 right-0 z-50 flex items-center justify-between w-full bg-[#111111] h-16 px-4 sm:px-8 md:px-20 py-2 text-white transition-all duration-300}`}
+            className={`sticky top-0 left-0 right-0 z-50 flex items-center justify-between w-full bg-[#111111] h-[5vh] px-4 sm:px-8 md:px-20 py-2 text-white transition-all duration-300}`}
         >
+            <div className="flex items-center justify-between  w-full max-w-[1440px] mx-auto justify-items-center">
             {/* Logo */}
             <Link href={"/"} className="z-50">
-                <h1 className="text-xl font-bold">{data.name}</h1>
+                <Image
+                    src={"/favicon.png"}
+                    alt={"DC"}
+                    width={38}
+                    height={38}
+                />
             </Link>
 
             {/* Menú Desktop */}
             <div className="hidden md:flex items-center gap-4 lg:gap-8">
-                <NavLink href="#hello" onClick={closeMenu}>
+                <NavLink 
+                    href="#hello" 
+                    onClick={(e) => handleSmoothScroll(e, 'hello')}
+                >
                     {t?.header?.home}
                 </NavLink>
-                <NavLink href="#about" onClick={closeMenu}>
+                <NavLink 
+                    href="#about" 
+                    onClick={(e) => handleSmoothScroll(e, 'about')}
+                >
                     {t?.header?.about}
                 </NavLink>
-                <NavLink href="#projects" onClick={closeMenu}>
+                <NavLink 
+                    href="#projects" 
+                    onClick={(e) => handleSmoothScroll(e, 'projects')}
+                >
                     {t?.header?.projects}
                 </NavLink>
 
@@ -52,11 +76,12 @@ export default function Headers() {
 
                 <Link
                     href="#contact"
+                    onClick={(e) => handleSmoothScroll(e, 'contact')}
                     className="hover:text-white transition-all duration-300 rounded-full px-6 py-2 text-sm lg:px-8 lg:py-2 lg:text-base bg-cyan-700 hover:bg-cyan-600"
-                    onClick={closeMenu}
                 >
                     {t?.buttons?.contactMe}
                 </Link>
+            </div>
             </div>
 
             {/* Botón Hamburguesa */}
@@ -78,13 +103,25 @@ export default function Headers() {
                     }`}
                 style={{ marginTop: "4rem", pointerEvents: isOpen ? "auto" : "none" }}
             >
-                <NavLink href="#hello" onClick={closeMenu} mobile>
+                <NavLink 
+                    href="#hello" 
+                    onClick={(e) => handleSmoothScroll(e, 'hello')} 
+                    mobile
+                >
                     {t?.header?.home}
                 </NavLink>
-                <NavLink href="#about" onClick={closeMenu} mobile>
+                <NavLink 
+                    href="#about" 
+                    onClick={(e) => handleSmoothScroll(e, 'about')} 
+                    mobile
+                >
                     {t?.header?.about}
                 </NavLink>
-                <NavLink href="#projects" onClick={closeMenu} mobile>
+                <NavLink 
+                    href="#projects" 
+                    onClick={(e) => handleSmoothScroll(e, 'projects')} 
+                    mobile
+                >
                     {t?.header?.projects}
                 </NavLink>
 
@@ -101,8 +138,8 @@ export default function Headers() {
 
                 <Link
                     href="#contact"
+                    onClick={(e) => handleSmoothScroll(e, 'contact')}
                     className="hover:text-white transition-all duration-300 rounded-full px-10 py-3 bg-cyan-700 hover:bg-cyan-600 text-lg"
-                    onClick={closeMenu}
                 >
                     {t?.buttons?.contactMe}
                 </Link>

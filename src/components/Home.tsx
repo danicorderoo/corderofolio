@@ -12,10 +12,10 @@ export default function Home() {
             id="hello"
             data-aos="fade-up"
             data-aos-delay="50"
-            className="flex flex-col lg:flex-row items-center justify-center min-h-[90vh] w-full"
+            className="flex flex-col lg:flex-row items-center justify-center max-w-[1440px] bg-red-500"
         >
-            <div className="flex flex-col gap-3 items-start justify-center w-full lg:w-1/2 h-full bg-[#111111] px-6 py-10 sm:px-12 md:px-20 lg:py-20">
-                <p className="text-base md:text-lg text-white">{t.home.greeting}</p>
+            <div className="flex flex-col gap-1 items-start justify-center w-full lg:w-1/2 bg-[#111111] py-30">
+                {/* <p className="text-base md:text-lg text-white">{t.home.greeting}</p> */}
                 <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white">{data.name}</h1>
                 <div className="flex flex-col gap-3">
                     <p className="text-base md:text-lg text-cyan-700">{t.home.title}</p>
@@ -30,8 +30,8 @@ export default function Home() {
             </div>
 
             {/* Contenedor de imagen - oculto en móvil si es necesario, o ajustado */}
-            <div className="relative flex flex-col items-center justify-center w-full lg:w-1/2 h-full p-10">
-                <div className=" w-full h-[75vh]">
+            <div className="relative flex flex-col items-center justify-center w-full lg:w-1/2 p-10">
+                <div className=" w-full ">
                     {/* <Spline
                         scene="https://prod.spline.design/1ASrxNnK2mKL0ezY/scene.splinecode"
                     /> */}
