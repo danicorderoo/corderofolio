@@ -29,7 +29,6 @@ const About = () => {
                     >
                         <CardAbout
                             image={item.image}
-                            link={item.link}
                             text={item.text}
                             title={item.title}
                         />

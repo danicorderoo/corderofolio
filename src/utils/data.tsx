@@ -3,91 +3,91 @@ import { Skill } from "@/types/@types";
 import { Icon } from "@iconify/react/dist/iconify.js";
 
 export const SKILLS: Skill[] = [
-        {
-            name: "React",
-            icon: (props) => <Icon icon="mdi:react" {...props} />,
-            level: 90,
-            years: 4,
-            keywords: ["Hooks", "Context", "Redux", "Zustand"],
-        },
-        {
-            name: "Next.js",
-            icon: (props) => <Icon icon="teenyicons:nextjs-outline" {...props} />,
-            level: 85,
-            years: 3,
-            keywords: ["App Router", "SSR", "API Routes"],
-        },
-        {
-            name: "TypeScript",
-            icon: (props) => <Icon icon="devicon:typescript" {...props} />,
-            level: 80,
-            years: 3,
-            keywords: ["Interfaces", "Generics", "Type Inference"],
-        },
-        {
-            name: "Node.js",
-            icon: (props) => <Icon icon="devicon:nodejs" {...props} />,
-            level: 75,
-            years: 3,
-            keywords: ["Express", "REST APIs", "JWT"],
-        },
-        {
-            name: "Tailwind CSS",
-            icon: (props) => <Icon icon="devicon:tailwindcss" {...props} />,
-            level: 85,
-            years: 3,
-            keywords: ["Utility-first", "Responsive", "Dark Mode"],
-        },
-        {
-            name: "JavaScript",
-            icon: (props) => <Icon icon="devicon:javascript" {...props} />,
-            level: 90,
-            years: 4,
-            keywords: ["ES6+", "Async/Await", "DOM"],
-        },
-        {
-            name: "PostgreSQL",
-            icon: (props) => <Icon icon="devicon:postgresql" {...props} />,
-            level: 70,
-            years: 4,
-            keywords: ["Schemas", "Relations", "Queries"],
-        },
-        {
-            name: "MongoDB",
-            icon: (props) => <Icon icon="devicon:mongodb" {...props} />,
-            level: 65,
-            years: 3,
-            keywords: ["Aggregation", "Mongoose", "NoSQL"],
-        },
-        {
-            name: "NestJS",
-            icon: (props) => <Icon icon="devicon:nestjs" {...props} />,
-            level: 60,
-            years: 1,
-            keywords: ["Modules", "Microservices", "Decorators"],
-        },
-        {
-            name: "Git",
-            icon: (props) => <Icon icon="devicon:git" {...props} />,
-            level: 80,
-            years: 4,
-            keywords: ["GitFlow", "Rebase", "CI/CD"],
-        },
-        {
-            name: "Remix",
-            icon: (props) => <Icon icon="simple-icons:remix" {...props} />,
-            level: 65,
-            years: 1,
-            keywords: ["Loaders", "Actions", "Nested Routes"],
-        },
-        {
-            name: "Docker",
-            icon: (props) => <Icon icon="devicon:docker" {...props} />,
-            level: 50,
-            years: 1,
-            keywords: ["Containers", "Images", "Compose"],
-        }
-    ];
+  {
+    name: "React",
+    icon: (props) => <Icon icon="mdi:react" {...props} />,
+    level: 90,
+    years: 4,
+    keywords: ["Hooks", "Context", "Redux", "Zustand"],
+  },
+  {
+    name: "Next.js",
+    icon: (props) => <Icon icon="teenyicons:nextjs-outline" {...props} />,
+    level: 85,
+    years: 3,
+    keywords: ["App Router", "SSR", "API Routes"],
+  },
+  {
+    name: "TypeScript",
+    icon: (props) => <Icon icon="devicon:typescript" {...props} />,
+    level: 80,
+    years: 3,
+    keywords: ["Interfaces", "Generics", "Type Inference"],
+  },
+  {
+    name: "Node.js",
+    icon: (props) => <Icon icon="devicon:nodejs" {...props} />,
+    level: 75,
+    years: 3,
+    keywords: ["Express", "REST APIs", "JWT"],
+  },
+  {
+    name: "Tailwind CSS",
+    icon: (props) => <Icon icon="devicon:tailwindcss" {...props} />,
+    level: 85,
+    years: 3,
+    keywords: ["Utility-first", "Responsive", "Dark Mode"],
+  },
+  {
+    name: "JavaScript",
+    icon: (props) => <Icon icon="devicon:javascript" {...props} />,
+    level: 90,
+    years: 4,
+    keywords: ["ES6+", "Async/Await", "DOM"],
+  },
+  {
+    name: "PostgreSQL",
+    icon: (props) => <Icon icon="devicon:postgresql" {...props} />,
+    level: 70,
+    years: 4,
+    keywords: ["Schemas", "Relations", "Queries"],
+  },
+  {
+    name: "MongoDB",
+    icon: (props) => <Icon icon="devicon:mongodb" {...props} />,
+    level: 65,
+    years: 3,
+    keywords: ["Aggregation", "Mongoose", "NoSQL"],
+  },
+  {
+    name: "NestJS",
+    icon: (props) => <Icon icon="devicon:nestjs" {...props} />,
+    level: 60,
+    years: 1,
+    keywords: ["Modules", "Microservices", "Decorators"],
+  },
+  {
+    name: "Git",
+    icon: (props) => <Icon icon="devicon:git" {...props} />,
+    level: 80,
+    years: 4,
+    keywords: ["GitFlow", "Rebase", "CI/CD"],
+  },
+  {
+    name: "Remix",
+    icon: (props) => <Icon icon="simple-icons:remix" {...props} />,
+    level: 65,
+    years: 1,
+    keywords: ["Loaders", "Actions", "Nested Routes"],
+  },
+  {
+    name: "Docker",
+    icon: (props) => <Icon icon="devicon:docker" {...props} />,
+    level: 50,
+    years: 1,
+    keywords: ["Containers", "Images", "Compose"],
+  }
+];
 
 export const getProjectsData = () => ({
   // Datos en bruto que no necesitan traducción
@@ -116,14 +116,12 @@ export const useTranslatedData = () => {
         key: 1,
         image:
           "https://upload.wikimedia.org/wikipedia/commons/3/30/React_Logo_SVG.svg",
-        link: "contact",
         text: t?.about.frontend.text,
         title: t?.about.frontend.title,
       },
       {
         key: 2,
         image: "https://upload.wikimedia.org/wikipedia/commons/a/a8/NestJS.svg",
-        link: "contact",
         text: t?.about.backend.text,
         title: t?.about.backend.title,
       },
@@ -131,7 +129,6 @@ export const useTranslatedData = () => {
         key: 3,
         image:
           "https://upload.wikimedia.org/wikipedia/commons/9/98/WordPress_blue_logo.svg",
-        link: "contact",
         text: t?.about.wordpress.text,
         title: t?.about.wordpress.title,
       },
