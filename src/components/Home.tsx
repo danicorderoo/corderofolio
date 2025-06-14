@@ -12,7 +12,7 @@ export default function Home() {
             id="hello"
             data-aos="fade-up"
             data-aos-delay="50"
-            className="flex flex-col lg:flex-row items-start md:items-center justify-start md:justify-center gap-10 w-full p-4 md:p-10 max-w-[1440px]"
+            className="flex flex-col lg:flex-row items-start justify-start gap-10 w-full p-4 md:p-10 max-w-[1440px] relative"
         >
             <div className="flex flex-col gap-1 items-start justify-center w-full lg:w-1/2 bg-[#111111] py-10 md:py-30">
                 {/* <p className="text-base md:text-lg text-white">{t.home.greeting}</p> */}
@@ -30,13 +30,14 @@ export default function Home() {
             </div>
 
             {/* Contenedor de imagen - oculto en móvil si es necesario, o ajustado */}
-            <div className="relative flex flex-col items-center justify-center w-full lg:w-1/2 p-10">
-                <div className=" w-full ">
-                    <Spline
-                        scene="https://prod.spline.design/1ASrxNnK2mKL0ezY/scene.splinecode"
-                    />
-                </div>
+
+            <div className=" w-1/2 absolute flex items-center justify-center z-10 min-h-full top-0 right-0">
+                <Spline
+                    scene="https://prod.spline.design/1ASrxNnK2mKL0ezY/scene.splinecode"
+                />
+                <div className="bg-[#111111] absolute bottom-37 right-2 w-42 h-10" />
             </div>
+
         </div>
     );
 }
