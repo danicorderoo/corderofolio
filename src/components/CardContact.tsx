@@ -12,22 +12,25 @@ interface CardProjectProps {
 
 function CardContact({ image, link, cta, text, title }: CardProjectProps) {
     return (
-        <section className='bg-[#1e1d30] p-4 md:p-6 rounded-lg w-full max-w-xs md:max-w-none text-white flex flex-col items-center justify-center gap-3 md:gap-4 hover:scale-[1.02] transition-transform duration-300'>
-            {image && (
-                <div className='flex justify-center'>
-                    <Icon
-                        icon={image}
-                        className='w-12 h-12 md:w-14 md:h-14 text-cyan-700'
-                    />
-                </div>
-            )}
+        <section className='bg-[#292931] p-4 md:p-6 rounded-lg w-full max-w-xs md:max-w-none text-white flex flex-col items-center justify-center gap-3 md:gap-4 hover:scale-[1.02] transition-transform duration-300'>
 
-            <h3 className='text-lg md:text-xl font-semibold text-center'>{title}</h3>
+            <div className='flex gap-4 justify-start items-center w-full'>
+                {image && (
+                    <div className='flex justify-center'>
+                        <Icon
+                            icon={image}
+                            className='w-12 h-12 md:w-14 md:h-14 text-cyan-700'
+                        />
+                    </div>
+                )}
 
-            <p className='text-sm md:text-base text-gray-300 text-center'>
+                <h3 className='text-lg md:text-xl font-semibold text-center'>{title}</h3>
+            </div>
+
+            <p className='text-sm md:text-base text-gray-300 text-justify'>
                 {text}
             </p>
-            <div className='mt-auto pt-2 md:pt-4 flex justify-center md:justify-start'>
+            <div className='mt-auto pt-2 md:pt-4 flex justify-end w-full'>
                 <Link
                     href={link}
                     className='flex w-fit gap-2 items-center hover:underline underline-black group text-sm md:text-base'

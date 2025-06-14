@@ -11,7 +11,7 @@ const Project = () => {
     return (
         <div
             id="contact"
-            className='flex flex-col items-center justify-center gap-10 w-full p-4 md:p-10 md:pb-20'
+            className='flex flex-col items-center justify-center gap-2 w-full p-4 md:gap-10 md:p-10 md:pb-20'
         >
             <div className='flex flex-col gap-0 items-center justify-center text-center px-4'>
                 <h1 className='text-2xl sm:text-3xl md:text-4xl text-white font-bold tracking-widest'>{t.contact.section.title}</h1>

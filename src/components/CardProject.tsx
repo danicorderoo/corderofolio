@@ -43,8 +43,8 @@ function CardAbout({ image, link, text, title }: CardProjectProps) {
                 >
                     {t?.buttons.seeProject}
                     <Icon
-                        icon={"material-symbols:arrow-forward"}
-                        className='text-cyan-700 group-hover:translate-x-1 transition-transform duration-200'
+                        icon={"material-symbols:eye-tracking-outline-rounded"}
+                        className='text-cyan-700 scale-90 group-hover:scale-120 transition-transform duration-300 ease-in-out'
                     />
                 </Link>
             </div>

@@ -12,7 +12,7 @@ const About = () => {
     return (
         <div
             id="about"
-            className='flex flex-col items-center justify-center gap-10 w-full p-4 md:p-10'
+            className='flex flex-col items-center justify-center gap-2 md:gap-10 w-full p-4 md:p-10'
         >
             <div className='flex flex-col gap-0 items-center justify-center text-center px-4'>
                 <h1 className='text-2xl sm:text-3xl md:text-4xl text-white font-bold tracking-widest'>{t.about.section.title}</h1>

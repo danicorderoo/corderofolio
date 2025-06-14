@@ -9,11 +9,11 @@ export default function Skills() {
     const ref = useRef(null);
     const isInView = useInView(ref, { once: true, margin: "-100px" });
     const { t } = useTranslation();
-    
+
     return (
         <div
             ref={ref}
-            className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full max-w-[1440px] mx-auto justify-items-center'
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full max-w-[1440px] mx-auto justify-items-center"
         >
             {SKILLS.map((skill) => (
                 <motion.div
@@ -24,28 +24,27 @@ export default function Skills() {
                     className="group relative bg-[#1e1d30] p-4 md:p-6 rounded-lg w-full max-w-[300px] sm:max-w-none text-white flex flex-col gap-3 md:gap-4 hover:scale-[1.02] transition-transform duration-300 overflow-hidden"
                 >
                     <div className="flex items-center justify-between gap-3 mb-2">
-                        <div className='flex w-full gap-3'>
+                        <div className="flex w-full gap-3">
                             <skill.icon className="text-2xl text-cyan-400" />
                             <h3 className="font-medium">{skill.name}</h3>
                         </div>
-               
-<motion.span
-    initial={{ opacity: 0 }}
-    animate={isInView ? { opacity: 1 } : {}}
-    transition={{ delay: 1.8 }}
-    className={`
+
+                        <motion.span
+                            initial={{ opacity: 0 }}
+                            animate={isInView ? { opacity: 1 } : {}}
+                            transition={{ delay: 1.8 }}
+                            className={`
         text-xs flex justify-center items-center bg-gray-900/50 py-1 px-3
         transition-all duration-300 ease-in-out
         ${getVibrantSkillColor(skill.level)}
     `}
-    whileHover={{ 
-      scale: 1.03,
-      transition: { duration: 0.2 }
-    }}
->
-  {t.generic.skillLevel[normalizeSkillLevel(skill.level)]}
-    
-</motion.span>
+                            whileHover={{
+                                scale: 1.03,
+                                transition: { duration: 0.2 },
+                            }}
+                        >
+                            {t.generic.skillLevel[normalizeSkillLevel(skill.level)]}
+                        </motion.span>
                     </div>
 
                     {/* Keywords chips - Aparecen al hacer hover */}
@@ -55,8 +54,7 @@ export default function Skills() {
                         transition={{ duration: 0.3 }}
                         className="absolute inset-0 bg-[#1e1d30]/90 backdrop-blur-sm rounded-lg flex flex-col flex-wrap items-center justify-center gap-2 p-4 pointer-events-none group-hover:pointer-events-auto"
                     >
-
-                        <div className='flex flex-wrap items-center justify-center gap-2'>
+                        <div className="flex flex-wrap items-center justify-center gap-2">
                             {skill?.keywords.map((keyword) => (
                                 <span
                                     key={keyword}

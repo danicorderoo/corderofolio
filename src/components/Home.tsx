@@ -1,7 +1,7 @@
 import { useTranslation } from "@/hooks/useTranslation";
 import { getProjectsData } from "@/utils/data";
 import Link from "next/link";
-// import Spline from "@splinetool/react-spline";
+import Spline from "@splinetool/react-spline";
 
 export default function Home() {
     const { data } = getProjectsData();
@@ -12,9 +12,9 @@ export default function Home() {
             id="hello"
             data-aos="fade-up"
             data-aos-delay="50"
-            className="flex flex-col lg:flex-row items-center justify-center max-w-[1440px] bg-red-500"
+            className="flex flex-col lg:flex-row items-start md:items-center justify-start md:justify-center gap-10 w-full p-4 md:p-10 max-w-[1440px]"
         >
-            <div className="flex flex-col gap-1 items-start justify-center w-full lg:w-1/2 bg-[#111111] py-30">
+            <div className="flex flex-col gap-1 items-start justify-center w-full lg:w-1/2 bg-[#111111] py-10 md:py-30">
                 {/* <p className="text-base md:text-lg text-white">{t.home.greeting}</p> */}
                 <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white">{data.name}</h1>
                 <div className="flex flex-col gap-3">
@@ -32,9 +32,9 @@ export default function Home() {
             {/* Contenedor de imagen - oculto en móvil si es necesario, o ajustado */}
             <div className="relative flex flex-col items-center justify-center w-full lg:w-1/2 p-10">
                 <div className=" w-full ">
-                    {/* <Spline
+                    <Spline
                         scene="https://prod.spline.design/1ASrxNnK2mKL0ezY/scene.splinecode"
-                    /> */}
+                    />
                 </div>
             </div>
         </div>

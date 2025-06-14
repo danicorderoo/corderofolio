@@ -17,7 +17,7 @@ export default function App() {
       className={`${geistSans.className} ${geistMono.className} scroll-smooth flex flex-col items-center justify-items-start min-h-screen font-[family-name:var(--font-geist-sans)] bg-[#111111]`}
     >
       <Headers />
-      <main className="flex flex-col bg-[#111111]">
+      <main className="flex flex-col bg-[#111111] items-center">
         <Home />
         <About />
         <Project />
