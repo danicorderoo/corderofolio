@@ -35,7 +35,7 @@ export default function Home() {
                 <Spline
                     scene="https://prod.spline.design/1ASrxNnK2mKL0ezY/scene.splinecode"
                 />
-                <div className="bg-[#111111] absolute bottom-37 right-2 w-42 h-10" />
+                <div className="bg-[#111111] absolute bottom-6 right-20 w-42 h-10" />
             </div>
 
         </div>
