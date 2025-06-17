@@ -39,7 +39,7 @@ export default function Home() {
                 <Spline
                     scene="https://prod.spline.design/1liACwFIbwfh9k4B/scene.splinecode"
                 />
-                <div className="absolute bottom-0 left-0 right-0 h-15 bg-[#000]"></div>
+                {/* <div className="absolute bottom-0 left-0 right-0 h-15 bg-[#000]"></div> */}
             </div>
 
             {/* Contenido principal con animaciones */}

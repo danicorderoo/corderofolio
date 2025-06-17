@@ -98,9 +98,9 @@ export default function Headers() {
 
             {/* Menú Mobile */}
             <div
-                className={`fixed md:hidden inset-0 bg-[#111111] flex flex-col items-center justify-center gap-8 text-2xl transition-all duration-300 ${isOpen ? "opacity-100 visible translate-y-0" : "opacity-0 invisible -translate-y-4"
+                className={`fixed md:hidden inset-0 bg-[#111111] flex flex-col items-center justify-center gap-8 text-2xl transition-all duration-300 ${isOpen ? "opacity-100 visible translate-y-0" : "opacity-0 invisible translate-y-4"
                     }`}
-                style={{ marginTop: "4rem", pointerEvents: isOpen ? "auto" : "none" }}
+                style={{ marginTop: "0rem", pointerEvents: isOpen ? "auto" : "none" }}
             >
                 <NavLink
                     href="#hello"
