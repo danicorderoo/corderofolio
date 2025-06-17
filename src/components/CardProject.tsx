@@ -22,8 +22,8 @@ function CardAbout({ image, link, text, title }: CardProjectProps) {
                         src={image}
                         alt={title ?? "imagen"}
                         width={300}
-                        height={80}
-                        className='rounded-lg h-40 w-full'
+                        height={120}
+                        className='rounded-lg h-46 w-full'
                     />
                 </div>
             )}

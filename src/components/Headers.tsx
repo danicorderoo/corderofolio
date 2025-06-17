@@ -17,71 +17,70 @@ export default function Headers() {
 
     const closeMenu = () => setIsOpen(false);
 
-const handleSmoothScroll = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
-    e.preventDefault();
-    closeMenu();
-    const element = document.getElementById(id);
-    if (element) {
-        const yOffset = -60; // Ajusta según la altura de tu header
-        const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
-        window.scrollTo({ top: y, behavior: 'smooth' });
-    }
-};
+    const handleSmoothScroll = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+        e.preventDefault();
+        closeMenu();
+        const element = document.getElementById(id);
+        if (element) {
+            const yOffset = -60; // Ajusta según la altura de tu header
+            const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
+            window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+    };
     return (
         <header
             data-aos="fade-down"
             data-aos-delay="100"
-            className={`sticky top-0 left-0 right-0 z-50 flex items-center justify-between w-full bg-[#111111] h-[5vh] px-4 sm:px-8 md:px-20 py-2 text-white transition-all duration-300}`}
+            className={`sticky top-0 left-0 right-0 z-50 flex items-center justify-center w-full bg-transparent h-[7vh] px-4 sm:px-8 md:px-20 py-4 text-white transition-all duration-300}`}
         >
-            <div className="flex items-center justify-between  w-full max-w-[1440px] mx-auto justify-items-center">
-            {/* Logo */}
-            <Link href={"/"} className="z-50">
-                <Image
-                    src={"/favicon.png"}
-                    alt={"DC"}
-                    width={38}
-                    height={38}
-                />
-            </Link>
-
-            {/* Menú Desktop */}
-            <div className="hidden md:flex items-center gap-4 lg:gap-8">
-                <NavLink 
-                    href="#hello" 
-                    onClick={(e) => handleSmoothScroll(e, 'hello')}
-                >
-                    {t?.header?.home}
-                </NavLink>
-                <NavLink 
-                    href="#about" 
-                    onClick={(e) => handleSmoothScroll(e, 'about')}
-                >
-                    {t?.header?.about}
-                </NavLink>
-                <NavLink 
-                    href="#projects" 
-                    onClick={(e) => handleSmoothScroll(e, 'projects')}
-                >
-                    {t?.header?.projects}
-                </NavLink>
-
-                {/* Botón de cambio de idioma */}
-                <button
-                    onClick={toggleLanguage}
-                    className="px-3 py-1 text-sm rounded-md bg-gray-800 hover:bg-gray-700 transition-colors"
-                    aria-label={lang === 'es' ? 'Switch to English' : 'Cambiar a español'}
-                >
-                    {lang === 'es' ? 'EN' : 'ES'}
-                </button>
-
-                <Link
-                    href="#contact"
-                    onClick={(e) => handleSmoothScroll(e, 'contact')}
-                    className="hover:text-white transition-all duration-300 rounded-full px-6 py-2 text-sm lg:px-8 lg:py-2 lg:text-base bg-cyan-700 hover:bg-cyan-600"
-                >
-                    {t?.buttons?.contactMe}
+            <div className="flex items-center justify-between  w-full bg-[#000] max-w-[1440px] mx-auto justify-items-center">
+                {/* Logo */}
+                <Link href={"/"} className="z-50">
+                    <Image
+                        src={"/favicon.png"}
+                        alt={"DC"}
+                        width={38}
+                        height={38}
+                    />
                 </Link>
-            </div>
+
+                {/* Menú Desktop */}
+                <div className="hidden md:flex items-center justify-center justify-items-center gap-4 lg:gap-8">
+                    <NavLink
+                        href="#hello"
+                        onClick={(e) => handleSmoothScroll(e, 'hello')}
+                    >
+                        {t?.header?.home}
+                    </NavLink>
+                    <NavLink
+                        href="#about"
+                        onClick={(e) => handleSmoothScroll(e, 'about')}
+                    >
+                        {t?.header?.about}
+                    </NavLink>
+                    <NavLink
+                        href="#projects"
+                        onClick={(e) => handleSmoothScroll(e, 'projects')}
+                    >
+                        {t?.header?.projects}
+                    </NavLink>
+
+                    {/* Botón de cambio de idioma */}
+                    <button
+                        onClick={toggleLanguage}
+                        className="px-3 py-1 text-sm rounded-md bg-gray-800 hover:bg-gray-700 transition-colors"
+                        aria-label={lang === 'es' ? 'Switch to English' : 'Cambiar a español'}
+                    >
+                        {lang === 'es' ? 'EN' : 'ES'}
+                    </button>
+
+                    <Link
+                        href="#contact"
+                        className="my-4 inline-block text-sm sm:text-base text-white transition-all duration-300 rounded-full px-8 py-1 sm:px-10 sm:py-2 bg-cyan-600 hover:bg-cyan-500 shadow-lg hover:shadow-cyan-500/20 font-medium"
+                    >
+                        {t.buttons.contactMe}
+                    </Link>
+                </div>
             </div>
 
             {/* Botón Hamburguesa */}
@@ -103,23 +102,23 @@ const handleSmoothScroll = (e: React.MouseEvent<HTMLAnchorElement>, id: string) 
                     }`}
                 style={{ marginTop: "4rem", pointerEvents: isOpen ? "auto" : "none" }}
             >
-                <NavLink 
-                    href="#hello" 
-                    onClick={(e) => handleSmoothScroll(e, 'hello')} 
+                <NavLink
+                    href="#hello"
+                    onClick={(e) => handleSmoothScroll(e, 'hello')}
                     mobile
                 >
                     {t?.header?.home}
                 </NavLink>
-                <NavLink 
-                    href="#about" 
-                    onClick={(e) => handleSmoothScroll(e, 'about')} 
+                <NavLink
+                    href="#about"
+                    onClick={(e) => handleSmoothScroll(e, 'about')}
                     mobile
                 >
                     {t?.header?.about}
                 </NavLink>
-                <NavLink 
-                    href="#projects" 
-                    onClick={(e) => handleSmoothScroll(e, 'projects')} 
+                <NavLink
+                    href="#projects"
+                    onClick={(e) => handleSmoothScroll(e, 'projects')}
                     mobile
                 >
                     {t?.header?.projects}
@@ -139,7 +138,7 @@ const handleSmoothScroll = (e: React.MouseEvent<HTMLAnchorElement>, id: string) 
                 <Link
                     href="#contact"
                     onClick={(e) => handleSmoothScroll(e, 'contact')}
-                    className="hover:text-white transition-all duration-300 rounded-full px-10 py-3 bg-cyan-700 hover:bg-cyan-600 text-lg"
+                    className="hover:text-white transition-all duration-300 rounded-full px-10 py-1 bg-cyan-700 hover:bg-cyan-600 text-lg"
                 >
                     {t?.buttons?.contactMe}
                 </Link>

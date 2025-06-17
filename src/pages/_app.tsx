@@ -13,7 +13,7 @@ export default function App({ Component, pageProps }: AppProps) {
     })
   }, [])
 
-  return <div className="bg-[#111111]">
+  return <div>
     <LanguageProvider>
       <Component {...pageProps} />
     </LanguageProvider>

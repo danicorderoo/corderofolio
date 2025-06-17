@@ -1,43 +1,103 @@
-import { useTranslation } from "@/hooks/useTranslation";
-import { getProjectsData } from "@/utils/data";
+// components/HeroParticles.tsx
+import { useCallback } from "react";
+import Particles from "react-tsparticles";
+import { loadSlim } from "tsparticles-slim";
+import { motion } from "framer-motion";
 import Link from "next/link";
-import Spline from "@splinetool/react-spline";
+import { getProjectsData } from "@/utils/data";
+import { useTranslation } from "@/hooks/useTranslation";
+import type { Engine } from "tsparticles-engine";
+import Spline from '@splinetool/react-spline';
 
 export default function Home() {
     const { data } = getProjectsData();
     const { t } = useTranslation();
 
+    const particlesInit = useCallback(async (engine: Engine) => {
+        await loadSlim(engine);
+    }, []);
+
+    // Animaciones
+    const containerVariants = {
+        hidden: { opacity: 0 },
+        visible: {
+            opacity: 1,
+            transition: {
+                staggerChildren: 0.2,
+                delayChildren: 0.3
+            }
+        }
+    };
+
+    const itemVariants = {
+        hidden: { y: 20, opacity: 0 },
+        visible: {
+            y: 0,
+            opacity: 1,
+            transition: {
+                duration: 0.6,
+                ease: "easeOut"
+            }
+        }
+    };
+
     return (
-        <div
-            id="hello"
-            data-aos="fade-up"
-            data-aos-delay="50"
-            className="flex flex-col lg:flex-row items-start justify-start gap-10 w-full p-4 md:p-10 max-w-[1440px] relative"
-        >
-            <div className="flex flex-col gap-1 items-start justify-center w-full lg:w-1/2 bg-[#111111] py-10 md:py-30">
-                {/* <p className="text-base md:text-lg text-white">{t.home.greeting}</p> */}
-                <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white">{data.name}</h1>
-                <div className="flex flex-col gap-3">
-                    <p className="text-base md:text-lg text-cyan-700">{t.home.title}</p>
-                    <p className="text-sm sm:text-base text-white">{t.home.description}</p>
-                </div>
-                <Link
-                    href="#contact"
-                    className="mt-6 md:mt-10 text-sm sm:text-base text-white transition-all duration-300 rounded-full px-6 py-2 sm:px-10 sm:py-2 bg-cyan-700 hover:bg-cyan-600"
-                >
-                    {t.buttons.contactMe}
-                </Link>
-            </div>
-
-            {/* Contenedor de imagen - oculto en móvil si es necesario, o ajustado */}
-
-            <div className=" w-1/2 absolute flex items-center justify-center z-10 min-h-full top-0 right-0">
+        <section className="relative min-h-screen w-full max-w-[1440px] overflow-hidden text-white flex items-start justify-center">
+            {/* Contenedor del Spline con posición fija */}
+            <div className="absolute w-full ">
                 <Spline
-                    scene="https://prod.spline.design/1ASrxNnK2mKL0ezY/scene.splinecode"
+                    scene="https://prod.spline.design/1liACwFIbwfh9k4B/scene.splinecode"
                 />
-                <div className="bg-[#111111] absolute bottom-6 right-20 w-42 h-10" />
+                <div className="absolute bottom-0 left-0 right-0 h-15 bg-[#000]"></div>
             </div>
 
-        </div>
+            {/* Contenido principal con animaciones */}
+            <motion.div
+                id="hello"
+                initial="hidden"
+                animate="visible"
+                variants={containerVariants}
+                className="flex max-w-[1440px] flex-col items-start justify-start w-full m-4 md:m-10 relative z-20 h-full"
+            >
+                <motion.div
+                    variants={itemVariants}
+                    className="flex flex-col gap-6 items-start justify-start w-full lg:w-1/2 backdrop-blur-sm rounded-xl p-8 md:p-12 bg-transparent bg-opacity-20"
+                >
+                    <motion.h1
+                        variants={itemVariants}
+                        className="text-4xl sm:text-5xl md:text-6xl font-bold text-white text-left"
+                    >
+                        {data.name}
+                    </motion.h1>
+
+                    <motion.div
+                        variants={itemVariants}
+                        className="flex flex-col gap-4 items-start justify-center text-left"
+                    >
+                        <motion.p
+                            variants={itemVariants}
+                            className="text-lg md:text-xl text-cyan-400 font-medium"
+                        >
+                            {t.home.title}
+                        </motion.p>
+                        <motion.p
+                            variants={itemVariants}
+                            className="text-base sm:text-lg text-gray-300 max-w-2xl"
+                        >
+                            {t.home.description}
+                        </motion.p>
+                    </motion.div>
+
+                    <motion.div variants={itemVariants}>
+                        <Link
+                            href="#contact"
+                            className="mt-6 inline-block text-sm sm:text-base text-white transition-all duration-300 rounded-full px-8 py-1 sm:px-10 sm:py-2 bg-cyan-600 hover:bg-cyan-500 shadow-lg hover:shadow-cyan-500/20 font-medium"
+                        >
+                            {t.buttons.contactMe}
+                        </Link>
+                    </motion.div>
+                </motion.div>
+            </motion.div>
+        </section>
     );
 }

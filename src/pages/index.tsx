@@ -14,10 +14,10 @@ const geistMono = Geist_Mono({
 export default function App() {
   return (
     <div
-      className={`${geistSans.className} ${geistMono.className} scroll-smooth flex flex-col items-center justify-items-start min-h-screen font-[family-name:var(--font-geist-sans)] bg-[#111111]`}
+      className={`${geistSans.className} ${geistMono.className} bg-[#000] scroll-smooth flex flex-col items-center font-[family-name:var(--font-geist-sans)]`}
     >
       <Headers />
-      <main className="flex flex-col bg-[#111111] items-center">
+      <main className="flex flex-col items-center w-full bg-[#000]">
         <Home />
         <About />
         <Project />
