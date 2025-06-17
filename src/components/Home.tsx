@@ -1,21 +1,12 @@
-// components/HeroParticles.tsx
-import { useCallback } from "react";
-import Particles from "react-tsparticles";
-import { loadSlim } from "tsparticles-slim";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { getProjectsData } from "@/utils/data";
 import { useTranslation } from "@/hooks/useTranslation";
-import type { Engine } from "tsparticles-engine";
 import Spline from '@splinetool/react-spline';
 
 export default function Home() {
     const { data } = getProjectsData();
     const { t } = useTranslation();
-
-    const particlesInit = useCallback(async (engine: Engine) => {
-        await loadSlim(engine);
-    }, []);
 
     // Animaciones
     const containerVariants = {
