@@ -31,7 +31,7 @@ export default function Headers() {
         <header
             data-aos="fade-down"
             data-aos-delay="100"
-            className={`sticky top-0 left-0 right-0 z-50 flex items-center justify-center w-full bg-transparent h-[7vh] px-4 sm:px-8 md:px-20 py-4 text-white transition-all duration-300}`}
+            className={`sticky top-0 left-0 right-0 z-50 flex items-center justify-center w-full bg-[#000] h-[7vh] px-4 sm:px-8 md:px-20 py-4 text-white transition-all duration-300}`}
         >
             <div className="flex items-center justify-between  w-full bg-[#000] max-w-[1440px] mx-auto justify-items-center">
                 {/* Logo */}
