@@ -1,40 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# Portafolio — Daniel Cordero
 
-## Getting Started
+Portafolio personal de **Daniel Cordero**, *Senior Full-Stack Developer*. Versión rediseñada: moderna, profesional y visualmente atractiva, orientada a demostrar las competencias de roles full-stack senior (React/Next.js + Node/NestJS + AWS, Clean Architecture, DDD, event-driven).
 
-First, run the development server:
+## ✨ Características
+
+- **Posicionamiento senior** — stack organizado por categorías (Frontend, Backend & APIs, AWS & Cloud, Bases de datos, DevOps & IaC, Arquitectura) que mapea con los requisitos de las vacantes objetivo.
+- **Sección de Arquitectura** — principios de ingeniería (Clean Architecture & DDD, event-driven & microservicios, cloud-native en AWS, observabilidad & CI/CD).
+- **Diseño Memphis 80s/90s** — maximalismo sobre fondo oscuro cálido: bordes gruesos, sombras duras, confetti geométrico, stickers rotados, marquees y grano de película.
+- **Bilingüe (ES / EN)** — toggle de idioma con persistencia en `localStorage` y autodetección por navegador.
+- **Animaciones suaves** — entradas al hacer scroll y micro-interacciones con Framer Motion.
+- **100% responsivo** — móvil, tablet y desktop, con menú hamburguesa en móvil.
+- **Optimizado** — generación estática, SEO con metadata + Open Graph, fuentes de Google optimizadas.
+
+## 🛠 Stack
+
+- [Next.js 14](https://nextjs.org/) (App Router)
+- [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS](https://tailwindcss.com/)
+- [Framer Motion](https://www.framer.com/motion/)
+- [Lucide Icons](https://lucide.dev/)
+
+## 🚀 Desarrollo
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install      # instalar dependencias
+npm run dev      # servidor de desarrollo (http://localhost:3000)
+npm run build    # build de producción
+npm run start    # servir el build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 📁 Estructura
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+```
+app/
+  layout.tsx        # layout raíz, fuentes, metadata, provider de idioma
+  page.tsx          # composición de secciones
+  globals.css       # estilos base + utilidades
+components/
+  Navbar.tsx        # navegación fija con toggle de idioma
+  Hero.tsx          # sección de inicio
+  Skills.tsx        # stack por categorías
+  Services.tsx      # servicios + principios de ingeniería
+  Projects.tsx      # proyectos destacados con highlights técnicos
+  Contact.tsx       # canales de contacto
+  Footer.tsx        # pie de página
+  Reveal.tsx        # helper de animación al hacer scroll
+  memphis/          # decoración: Shapes, Confetti, Marquee, MarqueeCta
+lib/
+  content.ts        # contenido bilingüe (datos + textos)
+  language-context.tsx  # estado de idioma
+```
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+## 🌐 Contenido
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+Para editar textos, proyectos, skills o contactos, modifica un único archivo:
+**`lib/content.ts`**. Todo el contenido está centralizado y tipado en ES/EN.
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## ☁️ Deploy
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+Listo para [Vercel](https://vercel.com/): conecta el repositorio e importa. No requiere configuración adicional.

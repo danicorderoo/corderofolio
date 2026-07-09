@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #221a22;
+}
+::-webkit-scrollbar-thumb {
+  background: #4a3a46;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ff4fa3;
+}
+
+::selection {
+  background: #ff4fa3;
+  color: #161016;
+}
+
+@layer components {
+  .container-app {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-6;
+  }
+
+  .section {
+    @apply relative py-20 sm:py-24 lg:py-28;
+  }
+
+  /* Archivo Black es peso único: sin font-bold para evitar faux-bold */
+  .section-title {
+    @apply font-display text-3xl uppercase leading-[1.05] tracking-tight text-cream sm:text-4xl lg:text-5xl;
+  }
+
+  /* Sticker: rotación y color alternativo se aplican en el call site */
+  .section-eyebrow {
+    @apply mb-4 inline-block border-2 border-ink bg-accent-yellow px-3 py-1 text-xs font-bold uppercase tracking-[0.15em] text-ink shadow-hard-sm sm:text-sm;
+  }
+
+  /* Tap feedback for interactive cards (matters most on touch) */
+  .card-tap {
+    @apply transition-all duration-300 active:scale-[0.98];
+  }
+
+  /* Tarjeta Memphis: la sombra ink por defecto se pisa con style inline
+     cuando el color viene de datos (content.ts) */
+  .card-hard {
+    @apply relative border-2 border-cream bg-bg-card transition-transform duration-200;
+    box-shadow: 6px 6px 0 0 theme(colors.ink);
+  }
+
+  /* Botón sólido: el fondo (bg-accent-*) se da en el call site */
+  .btn-hard {
+    @apply inline-flex items-center justify-center gap-2 border-2 border-ink px-6 py-3
+      font-bold uppercase tracking-wide text-ink shadow-hard transition-all duration-150
+      hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-hard-sm
+      active:translate-x-[6px] active:translate-y-[6px] active:shadow-none;
+  }
+
+  .btn-hard-outline {
+    @apply inline-flex items-center justify-center gap-2 border-2 border-cream px-6 py-3
+      font-bold uppercase tracking-wide text-cream shadow-hard-teal transition-all duration-150
+      hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none;
+  }
+
+  /* Badge rotable: bg y rotate en el call site */
+  .sticker {
+    @apply inline-flex items-center gap-2 border-2 border-ink px-3 py-1.5
+      text-xs font-bold uppercase tracking-widest text-ink shadow-hard-sm;
+  }
+
+  .text-hard-shadow {
+    text-shadow: 4px 4px 0 theme(colors.accent.teal);
+  }
+
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(247, 239, 224, 0.22);
+  }
+
+  .marquee {
+    @apply relative flex select-none overflow-hidden border-y-2 border-ink py-3;
+  }
+
+  .marquee-track {
+    @apply flex shrink-0 animate-marquee items-center gap-6 whitespace-nowrap pr-6 will-change-transform;
+  }
+}
+
+/* Separador zigzag; color vía --zig-color */
+.divider-zig {
+  height: 14px;
+  width: 100%;
+  --zig-color: theme(colors.accent.pink);
+  background:
+    linear-gradient(-45deg, var(--zig-color) 7px, transparent 0) 0 7px,
+    linear-gradient(45deg, var(--zig-color) 7px, transparent 0) 0 7px;
+  background-repeat: repeat-x;
+  background-size: 14px 14px;
+}
+
+/* Grano global sutil */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
