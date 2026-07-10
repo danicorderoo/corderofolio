@@ -16,7 +16,7 @@ const navLinks = [
 const socials = [
   {
     icon: Github,
-    href: "https://github.com",
+    href: "https://github.com/danicorderoo",
     label: "GitHub",
     hover: "hover:border-ink hover:bg-accent-yellow hover:text-ink",
   },

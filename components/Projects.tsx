@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { ArrowUpRight, Check } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
 import { t, projects } from "@/lib/content";
@@ -37,8 +38,17 @@ export function Projects() {
                 }`}
                 style={{ boxShadow: `10px 10px 0 0 ${project.accent}` }}
               >
+                <div className="relative -mx-7 -mt-7 aspect-[2/1] overflow-hidden border-b-2 border-cream sm:-mx-9 sm:-mt-9">
+                  <Image
+                    src={project.image}
+                    alt={`${project.title} — ${project.tagline[lang]}`}
+                    fill
+                    sizes="(min-width: 1024px) 50vw, 100vw"
+                    className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                  />
+                </div>
                 <span
-                  className="sticker -rotate-2 self-start"
+                  className="sticker relative z-10 -mt-3.5 -rotate-2 self-start"
                   style={{ backgroundColor: project.accent }}
                 >
                   {project.tagline[lang]}

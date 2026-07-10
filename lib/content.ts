@@ -31,6 +31,7 @@ export type Project = {
   stack: string[];
   url: string;
   accent: string;
+  image: string;
 };
 
 export const skillGroups: SkillGroup[] = [
@@ -176,6 +177,7 @@ export const projects: Project[] = [
     stack: ["React", "Node.js", "REST API", "Redis"],
     url: "https://real-seguros.com",
     accent: "#3DDAD7",
+    image: "/projects/Real-seguros.png",
   },
   {
     title: "VivePlus",
@@ -191,6 +193,7 @@ export const projects: Project[] = [
     stack: ["Next.js", "TypeScript", "Tailwind", "SSR"],
     url: "https://viveplus.vercel.app",
     accent: "#FFD23F",
+    image: "/projects/VivePlus.png",
   },
 ];
 
