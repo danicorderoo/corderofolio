@@ -195,6 +195,50 @@ export const projects: Project[] = [
     accent: "#FFD23F",
     image: "/projects/VivePlus.png",
   },
+  {
+    title: "BLCK",
+    tagline: { es: "E-commerce de ropa urbana", en: "Urban clothing e-commerce" },
+    desc: {
+      es: "Tienda online completa en Next.js con catálogo por categorías, carrito persistente y checkout con MercadoPago, sobre Supabase (Postgres, Auth y Storage) y panel admin de productos, órdenes y stock.",
+      en: "Full online store in Next.js with a category catalog, persistent cart and MercadoPago checkout, on top of Supabase (Postgres, Auth and Storage) with an admin panel for products, orders and stock.",
+    },
+    highlights: [
+      {
+        es: "Checkout con reserva de stock, webhook de MercadoPago y cron job que cancela órdenes vencidas y libera inventario",
+        en: "Checkout with stock reservation, MercadoPago webhook and a cron job that cancels expired orders and releases inventory",
+      },
+      {
+        es: "Panel admin de productos, órdenes y envíos, emails transaccionales con Resend y modo demo con datos mock sin backend",
+        en: "Admin panel for products, orders and shipping, transactional emails with Resend and a mock-data demo mode with no backend",
+      },
+    ],
+    stack: ["Next.js", "Supabase", "MercadoPago", "Tailwind"],
+    url: "https://ecommerce-blck.vercel.app",
+    accent: "#FF4FA3",
+    image: "/projects/ecommerce-blck.png",
+  },
+  {
+    title: "Rentiva",
+    tagline: { es: "Plataforma de garantía de rentas", en: "Rent guarantee platform" },
+    desc: {
+      es: "Demo de portfolio: la UI completa de una plataforma de garantía de alquileres que funciona 100% sin backend — GraphQL simulado, auth por roles y datos que persisten en el navegador. Marca y datos ficticios.",
+      en: "Portfolio demo: the full UI of a rent guarantee platform running 100% without a backend — mocked GraphQL, role-based auth and data persisted in the browser. Fictional brand and data.",
+    },
+    highlights: [
+      {
+        es: "Mock link de Apollo que resuelve cada operación GraphQL contra una demo DB en localStorage: las mutations escriben de verdad",
+        en: "Apollo mock link that resolves every GraphQL operation against a localStorage demo DB: mutations actually write",
+      },
+      {
+        es: "Auth simulada con 6 roles seleccionables y JWT falso pero bien formado, replicando la API de Firebase sin red",
+        en: "Simulated auth with 6 selectable roles and a fake but well-formed JWT, replicating the Firebase API with no network",
+      },
+    ],
+    stack: ["Remix", "TypeScript", "Apollo GraphQL", "Zustand"],
+    url: "https://rentiva-gilt.vercel.app",
+    accent: "#9B5DE5",
+    image: "/projects/rentiva.png",
+  },
 ];
 
 export const contacts = [
@@ -261,7 +305,7 @@ export const t = {
     stats: [
       { value: "4+", label: { es: "Años de experiencia", en: "Years of experience" } },
       { value: "20+", label: { es: "Tecnologías", en: "Technologies" } },
-      { value: "2", label: { es: "Proyectos destacados", en: "Featured projects" } },
+      { value: "4", label: { es: "Proyectos destacados", en: "Featured projects" } },
     ],
   },
   skills: {
