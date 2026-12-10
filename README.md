@@ -5,7 +5,6 @@ Portafolio personal de **Daniel Cordero**, *Senior Full-Stack Developer*. Versi�
 ## ✨ Características
 
 - **Posicionamiento senior** — stack organizado por categorías (Frontend, Backend & APIs, AWS & Cloud, Bases de datos, DevOps & IaC, Arquitectura) que mapea con los requisitos de las vacantes objetivo.
-- **Sección de Arquitectura** — principios de ingeniería (Clean Architecture & DDD, event-driven & microservicios, cloud-native en AWS, observabilidad & CI/CD).
 - **Diseño Memphis 80s/90s** — maximalismo sobre fondo oscuro cálido: bordes gruesos, sombras duras, confetti geométrico, stickers rotados, marquees y grano de película.
 - **Bilingüe (ES / EN)** — toggle de idioma con persistencia en `localStorage` y autodetección por navegador.
 - **Animaciones suaves** — entradas al hacer scroll y micro-interacciones con Framer Motion.
