@@ -27,7 +27,7 @@ const spaceMono = Space_Mono({
 export const metadata: Metadata = {
   title: "Daniel Cordero — Semi Senior Full-Stack Developer",
   description:
-    "Portafolio de Daniel Cordero, Semi Senior Full-Stack Developer especializado en soluciones escalables con React, Next.js, NestJS y AWS, bajo Clean Architecture, DDD y arquitecturas event-driven.",
+    "Portafolio de Daniel Cordero, Full-Stack Developer en Buenos Aires: productos web y móviles con React, Next.js, React Native, Node.js y NestJS, MVPs para startups y desarrollo asistido por IA. Creador de Clubi.",
   keywords: [
     "Daniel Cordero",
     "Semi Senior Full-Stack",
@@ -36,11 +36,11 @@ export const metadata: Metadata = {
     "NestJS",
     "Node.js",
     "TypeScript",
-    "AWS",
-    "GraphQL",
-    "Microservicios",
-    "Clean Architecture",
-    "DDD",
+    "React Native",
+    "Mercado Pago",
+    "MVP",
+    "Startups",
+    "Buenos Aires",
     "IA",
     "Claude",
     "Anthropic",
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Daniel Cordero — Semi Senior Full-Stack Developer",
     description:
-      "Soluciones full-stack escalables y de alto tráfico con React, Next.js, NestJS y AWS.",
+      "Productos web y móviles de punta a punta con React, Next.js, React Native, Node.js y NestJS. MVPs para startups y desarrollo asistido por IA.",
     type: "website",
   },
 };

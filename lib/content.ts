@@ -62,7 +62,7 @@ export const skillGroups: SkillGroup[] = [
       "Claude (Anthropic)",
       "MCP (Model Context Protocol)",
       "AI Skills / Tools",
-      "Integración de LLMs",
+      "LLM APIs",
       "Prompt Engineering",
     ],
   },
@@ -82,7 +82,7 @@ export const skillGroups: SkillGroup[] = [
     icon: "settings",
     color: "#FF4FA3",
     title: { es: "Herramientas & rendimiento", en: "Tooling & performance" },
-    items: ["Git & GitHub", "Docker", "Vercel", "SEO técnico", "Core Web Vitals", "Scrum"],
+    items: ["Git & GitHub", "Docker", "Vercel", "SEO", "Core Web Vitals", "Scrum"],
   },
 ];
 
