@@ -212,16 +212,26 @@ export const projects: Project[] = [
   },
   {
     title: "VivePlus",
-    tagline: { es: "App de bienestar corporativo", en: "Corporate wellness app" },
+    tagline: { es: "SaaS de fidelización y CRM", en: "Loyalty & CRM SaaS" },
     desc: {
-      es: "Aplicación de bienestar corporativo en Next.js con catálogo de servicios de salud, renderizado híbrido SSR/SSG para máximo rendimiento y SEO.",
-      en: "Corporate wellness app in Next.js with a health-services catalog and hybrid SSR/SSG rendering for top performance and SEO.",
+      es: "Plataforma mexicana de fidelización de clientes: programas de lealtad, cashback, redes de descuento y CRM para marcas y comercios.",
+      en: "Mexican customer-loyalty platform: loyalty programs, cashback, discount networks and CRM for brands and merchants.",
     },
     highlights: [
-      { es: "Manejé todo el frontend en Next.js con renderizado SSR + ISR", en: "Handled the entire frontend in Next.js with SSR + ISR rendering" },
-      { es: "Catálogo de servicios con TypeScript end-to-end y UI responsiva", en: "Services catalog with end-to-end TypeScript and responsive UI" },
+      {
+        es: "Lideré el frontend en React: programas de lealtad, cashback, promociones, segmentación de clientes y campañas",
+        en: "Led the React frontend: loyalty programs, cashback, promotions, customer segmentation and campaigns",
+      },
+      {
+        es: "Dashboards de KPIs (retención y conversión) con Chart.js",
+        en: "KPI dashboards (retention and conversion) with Chart.js",
+      },
+      {
+        es: "Resultado: 30 % menos tiempo de gestión de campañas",
+        en: "Result: 30% less time spent managing campaigns",
+      },
     ],
-    stack: ["Next.js", "TypeScript", "Tailwind", "SSR"],
+    stack: ["React", "Redux Toolkit", "Zustand", "Tailwind CSS", "Chart.js"],
     url: "https://viveplus.vercel.app",
     accent: "#FFD23F",
     image: "/projects/VivePlus.png",
