@@ -7,6 +7,8 @@ import {
   Boxes,
   Workflow,
   Activity,
+  Rocket,
+  Sparkles,
 } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
 import { t, services, principles } from "@/lib/content";
@@ -17,6 +19,7 @@ const serviceIcons = {
   layout: Layout,
   server: Server,
   cloud: Cloud,
+  rocket: Rocket,
 };
 
 const principleIcons = {
@@ -24,6 +27,7 @@ const principleIcons = {
   workflow: Workflow,
   cloud: Cloud,
   activity: Activity,
+  sparkles: Sparkles,
 };
 
 export function Services() {

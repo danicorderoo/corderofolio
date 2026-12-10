@@ -42,9 +42,9 @@ export const skillGroups: SkillGroup[] = [
     items: [
       "TypeScript",
       "React 18",
-      "Hooks & Context",
-      "Zustand / Redux",
       "Next.js (SSR · SSG · ISR)",
+      "React Native",
+      "Zustand / Redux Toolkit",
       "Tailwind CSS",
     ],
   },
@@ -52,7 +52,7 @@ export const skillGroups: SkillGroup[] = [
     icon: "server",
     color: "#3DDAD7",
     title: { es: "Backend & APIs", en: "Backend & APIs" },
-    items: ["Node.js", "NestJS", "REST APIs", "GraphQL", "OAuth 2.0 / JWT", "Clean Architecture & DDD", "Swagger UI"],
+    items: ["Node.js", "Express", "NestJS", "REST APIs", "Auth JWT", "Swagger UI"],
   },
   {
     icon: "sparkles",
@@ -67,22 +67,22 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    icon: "cloud",
+    icon: "boxes",
     color: "#FF8552",
-    title: { es: "AWS & Cloud", en: "AWS & Cloud" },
-    items: ["Lambda", "EventBridge", "SQS / SNS", "DynamoDB",],
+    title: { es: "Pagos & integraciones", en: "Payments & integrations" },
+    items: ["Stripe", "MercadoPago", "Webhooks", "Resend", "Supabase"],
   },
   {
     icon: "database",
     color: "#FFD23F",
     title: { es: "Bases de datos", en: "Databases" },
-    items: ["PostgreSQL", "MongoDB", "DynamoDB"],
+    items: ["PostgreSQL", "MongoDB", "Redis", "Supabase (Postgres)"],
   },
   {
     icon: "settings",
     color: "#FF4FA3",
-    title: { es: "DevOps & IaC", en: "DevOps & IaC" },
-    items: ["Docker", "Kubernetes", "Terraform", "CI/CD", "NewRelic"],
+    title: { es: "Herramientas & rendimiento", en: "Tooling & performance" },
+    items: ["Git & GitHub", "Docker", "Vercel", "SEO técnico", "Core Web Vitals", "Scrum"],
   },
 ];
 
@@ -100,22 +100,22 @@ export const services: Service[] = [
   {
     icon: "server",
     color: "#3DDAD7",
-    title: { es: "Backend escalable", en: "Scalable backend" },
+    title: { es: "Backend & APIs", en: "Backend & APIs" },
     desc: {
-      es: "APIs GraphQL y REST con NestJS y Node.js bajo Clean Architecture y DDD, con autenticación OAuth 2.0 / JWT y comunicación event-driven entre microservicios.",
-      en: "GraphQL and REST APIs with NestJS and Node.js under Clean Architecture and DDD, with OAuth 2.0 / JWT auth and event-driven communication between microservices.",
+      es: "APIs REST con NestJS y Node.js, autenticación JWT, integración de pagos (Stripe, MercadoPago) y caché con Redis sobre PostgreSQL o MongoDB.",
+      en: "REST APIs with NestJS and Node.js, JWT auth, payment integrations (Stripe, MercadoPago) and Redis caching on top of PostgreSQL or MongoDB.",
     },
-    stack: ["NestJS", "GraphQL", "REST", "PostgreSQL"],
+    stack: ["NestJS", "Node.js", "REST", "PostgreSQL"],
   },
   {
-    icon: "cloud",
+    icon: "rocket",
     color: "#FF8552",
-    title: { es: "Cloud & DevOps", en: "Cloud & DevOps" },
+    title: { es: "MVPs para startups", en: "MVPs for startups" },
     desc: {
-      es: "Soluciones cloud-native en AWS (Lambda, SQS/SNS, DynamoDB) con infraestructura como código, contenedores en Docker/Kubernetes y entrega continua observable en producción.",
-      en: "Cloud-native solutions on AWS (Lambda, SQS/SNS, DynamoDB) with infrastructure as code, Docker/Kubernetes containers and observable continuous delivery in production.",
+      es: "De la idea a producción: MVP web o móvil con Next.js o React Native y backend en Node, con auth, pagos e IA integrada, entregado en sprints cortos.",
+      en: "From idea to production: a web or mobile MVP with Next.js or React Native and a Node backend, with auth, payments and built-in AI, shipped in short sprints.",
     },
-    stack: ["AWS", "Docker", "Terraform", "CI/CD"],
+    stack: ["Next.js", "React Native", "Node.js", "IA"],
   },
 ];
 
@@ -123,58 +123,89 @@ export const principles: Principle[] = [
   {
     icon: "boxes",
     color: "#FF4FA3",
-    title: { es: "Clean Architecture & DDD", en: "Clean Architecture & DDD" },
+    title: { es: "Código mantenible", en: "Maintainable code" },
     desc: {
-      es: "Diseño por dominios con límites claros entre capas: la lógica de negocio queda aislada de frameworks e infraestructura, fácil de testear y de evolucionar.",
-      en: "Domain-oriented design with clear boundaries between layers: business logic stays isolated from frameworks and infrastructure — easy to test and evolve.",
+      es: "TypeScript de punta a punta, componentes reutilizables y capas claras entre UI, lógica y datos, para que el producto sea fácil de evolucionar.",
+      en: "End-to-end TypeScript, reusable components and clear layers between UI, logic and data, so the product is easy to evolve.",
     },
-    tags: ["Bounded Contexts", "SOLID", "Testabilidad"],
+    tags: ["TypeScript", "SOLID", "Componentes"],
   },
   {
-    icon: "workflow",
-    color: "#3DDAD7",
-    title: { es: "Event-Driven & Microservicios", en: "Event-Driven & Microservices" },
+    icon: "sparkles",
+    color: "#9B5DE5",
+    title: { es: "Desarrollo asistido por IA", en: "AI-assisted development" },
     desc: {
-      es: "Servicios desacoplados que se comunican de forma asíncrona con colas y eventos (SQS, SNS, EventBridge), tolerantes a fallos y escalables de forma independiente.",
-      en: "Decoupled services that communicate asynchronously via queues and events (SQS, SNS, EventBridge), fault-tolerant and independently scalable.",
+      es: "Uso Claude Code a diario para analizar, refactorizar, generar tests y documentar. Reviso cada cambio antes de integrarlo: la herramienta acelera, la responsabilidad es mía.",
+      en: "I use Claude Code daily to analyze, refactor, generate tests and document. I review every change before merging: the tool speeds things up, the responsibility stays mine.",
     },
-    tags: ["SQS / SNS", "EventBridge", "Desacoplamiento"],
-  },
-  {
-    icon: "cloud",
-    color: "#FF8552",
-    title: { es: "Cloud-Native en AWS", en: "Cloud-Native on AWS" },
-    desc: {
-      es: "Cómputo serverless y gestionado (Lambda, ECS/EKS) con caché en ElastiCache y datos en DynamoDB/PostgreSQL, todo provisionado con Terraform o CloudFormation.",
-      en: "Serverless and managed compute (Lambda, ECS/EKS) with ElastiCache caching and DynamoDB/PostgreSQL data, all provisioned with Terraform or CloudFormation.",
-    },
-    tags: ["Serverless", "IaC", "Auto-scaling"],
+    tags: ["Claude Code", "CLAUDE.md", "Code review"],
   },
   {
     icon: "activity",
     color: "#FFD23F",
-    title: { es: "Observabilidad & CI/CD", en: "Observability & CI/CD" },
+    title: { es: "Rendimiento & SEO", en: "Performance & SEO" },
     desc: {
-      es: "Pipelines de entrega continua hacia producción con métricas, trazas y alertas en NewRelic para detectar y resolver incidentes antes de que impacten al usuario.",
-      en: "Continuous delivery pipelines to production with metrics, traces and alerts in NewRelic to catch and resolve incidents before they reach the user.",
+      es: "SSR, SSG e ISR con Next.js, optimización de carga y SEO técnico para que el producto sea rápido y encontrable desde el primer día.",
+      en: "SSR, SSG and ISR with Next.js, load optimization and technical SEO so the product is fast and discoverable from day one.",
     },
-    tags: ["NewRelic", "GitHub Actions", "Métricas"],
+    tags: ["Core Web Vitals", "SEO técnico", "Next.js"],
+  },
+  {
+    icon: "workflow",
+    color: "#3DDAD7",
+    title: { es: "Entregas ágiles", en: "Agile delivery" },
+    desc: {
+      es: "Trabajo en sprints con Scrum: entregas frecuentes, comunicación clara y prioridades alineadas con el negocio.",
+      en: "I work in Scrum sprints: frequent releases, clear communication and priorities aligned with the business.",
+    },
+    tags: ["Scrum", "Sprints", "Remoto"],
   },
 ];
 
 export const projects: Project[] = [
   {
-    title: "Real Seguros",
-    tagline: { es: "Plataforma de cotización", en: "Insurance quoting platform" },
+    title: "Clubi",
+    tagline: { es: "SaaS propio · gimnasios y clubes", en: "My own SaaS · gyms & clubs" },
     desc: {
-      es: "Plataforma de cotización de seguros con comparador de pólizas en tiempo real, pensada para acelerar la toma de decisiones del cliente.",
-      en: "Insurance quoting platform with a real-time policy comparator, designed to speed up the customer's decision-making.",
+      es: "Producto propio: plataforma argentina para gimnasios, estudios, academias y clubes con página web, planes de membresía, reservas con cupo y cobros por Mercado Pago o transferencia, todo en un link que los socios abren desde Instagram o WhatsApp.",
+      en: "My own product: an Argentine platform for gyms, studios, academies and clubs with a website, membership plans, capacity-limited class booking and payments via Mercado Pago or bank transfer, all in one link members open from Instagram or WhatsApp.",
     },
     highlights: [
-      { es: "Me encargué del backend e infraestructura: API REST, base de datos y caché Redis", en: "Owned the backend and infrastructure: REST API, database and Redis cache" },
-      { es: "Construí el comparador de pólizas en tiempo real", en: "Built the real-time policy comparator" },
+      {
+        es: "Lo diseñé, construí y opero de punta a punta en Next.js: landing, panel del dueño y portal del socio",
+        en: "Designed, built and run it end to end in Next.js: landing page, owner dashboard and member portal",
+      },
+      {
+        es: "Multi-sede con roles de staff, reservas por horario con cupo según plan y vocabulario que se adapta a cada rubro",
+        en: "Multi-location with staff roles, time-slot booking with plan-based capacity and wording that adapts to each business type",
+      },
+      {
+        es: "Cobros con Mercado Pago, débito automático o transferencia con comprobante que aprueba el dueño, más recordatorios automáticos de vencimiento",
+        en: "Payments via Mercado Pago, automatic debit or bank transfer with a receipt the owner approves, plus automatic due-date reminders",
+      },
+      {
+        es: "Portal del socio con acceso por código enviado por email y modelo freemium con planes Gratis, Pro y Equipo",
+        en: "Member portal with email one-time-code access and a freemium model with Free, Pro and Team plans",
+      },
     ],
-    stack: ["React", "Node.js", "REST API", "Redis"],
+    stack: ["Next.js", "Mercado Pago", "Multi-sede", "Roles & permisos"],
+    url: "https://clubi.org",
+    accent: "#FF8552",
+    image: "/projects/clubi.png",
+  },
+  {
+    title: "Real Seguros",
+    tagline: { es: "Portal de clientes y cotizador", en: "Customer portal & quoting" },
+    desc: {
+      es: "Portal de clientes para una aseguradora en Venezuela y backend del cotizador de pólizas en tiempo real.",
+      en: "Customer portal for an insurer in Venezuela and the backend of its real-time policy quoting tool.",
+    },
+    highlights: [
+      { es: "Portal en Next.js con login JWT, consulta de pólizas, pagos en línea, tickets de soporte y dashboard", en: "Next.js portal with JWT login, policy lookup, online payments, support tickets and a dashboard" },
+      { es: "Backend del cotizador: API REST con caché Redis para comparar pólizas en tiempo real", en: "Quoting backend: REST API with Redis caching to compare policies in real time" },
+      { es: "Más autogestión para los clientes y menos carga operativa para la aseguradora", en: "More customer self-service and less operational load for the insurer" },
+    ],
+    stack: ["Next.js", "TypeScript", "Node.js", "Redis"],
     url: "https://real-seguros.com",
     accent: "#3DDAD7",
     image: "/projects/Real-seguros.png",
@@ -197,7 +228,7 @@ export const projects: Project[] = [
   },
   {
     title: "BLCK",
-    tagline: { es: "E-commerce de ropa urbana", en: "Urban clothing e-commerce" },
+    tagline: { es: "E-commerce · proyecto propio", en: "E-commerce · side project" },
     desc: {
       es: "Tienda online completa en Next.js con catálogo por categorías, carrito persistente y checkout con MercadoPago, sobre Supabase (Postgres, Auth y Storage) y panel admin de productos, órdenes y stock.",
       en: "Full online store in Next.js with a category catalog, persistent cart and MercadoPago checkout, on top of Supabase (Postgres, Auth and Storage) with an admin panel for products, orders and stock.",
@@ -219,7 +250,7 @@ export const projects: Project[] = [
   },
   {
     title: "Rentiva",
-    tagline: { es: "Plataforma de garantía de rentas", en: "Rent guarantee platform" },
+    tagline: { es: "Demo técnica · garantía de rentas", en: "Tech demo · rent guarantee" },
     desc: {
       es: "Demo de portfolio: la UI completa de una plataforma de garantía de alquileres que funciona 100% sin backend — GraphQL simulado, auth por roles y datos que persisten en el navegador. Marca y datos ficticios.",
       en: "Portfolio demo: the full UI of a rent guarantee platform running 100% without a backend — mocked GraphQL, role-based auth and data persisted in the browser. Fictional brand and data.",
@@ -246,9 +277,9 @@ export const contacts = [
     icon: "message-circle",
     color: "#3DDAD7",
     label: "WhatsApp",
-    value: "+58 412 900 8319",
+    value: "+54 9 11 3844-0047",
     note: { es: "Consultas rápidas · respuesta < 24h", en: "Quick queries · reply < 24h" },
-    href: "https://wa.me/584129008319",
+    href: "https://wa.me/5491138440047",
   },
   {
     icon: "mail",
@@ -273,8 +304,8 @@ export const marqueeStack = [
   "Next.js",
   "NestJS",
   "TypeScript",
-  "AWS",
-  "GraphQL",
+  "Node.js",
+  "React Native",
   "Docker",
   "PostgreSQL",
   "Claude · MCP",
@@ -293,51 +324,51 @@ export const t = {
     contact: { es: "Contáctame", en: "Contact" },
   },
   hero: {
-    badge: { es: "Disponible · remoto LATAM", en: "Available · remote LATAM" },
+    badge: { es: "Disponible · remoto desde Buenos Aires", en: "Available · remote from Buenos Aires" },
     role: { es: "Semi Senior Full-Stack Developer", en: "Semi Senior Full-Stack Developer" },
     name: "Daniel Cordero",
     intro: {
-      es: "Construyo soluciones full-stack con React, Next.js, NestJS y AWS, aplicando Clean Architecture, DDD y arquitecturas event-driven. Además integro IA y agentes en productos reales — Claude de Anthropic, MCP y AI Skills.",
-      en: "I build full-stack solutions with React, Next.js, NestJS and AWS, applying Clean Architecture, DDD and event-driven architectures. I also integrate AI and agents into real products — Anthropic's Claude, MCP and AI Skills.",
+      es: "Construyo productos web y móviles de punta a punta con React, Next.js, React Native, Node.js y NestJS. +10 proyectos entregados, foco en rendimiento y SEO, y desarrollo asistido por IA con Claude Code.",
+      en: "I build web and mobile products end to end with React, Next.js, React Native, Node.js and NestJS. 10+ projects shipped, a focus on performance and SEO, and AI-assisted development with Claude Code.",
     },
     ctaPrimary: { es: "Hablemos", en: "Let's talk" },
     ctaSecondary: { es: "Ver proyectos", en: "View projects" },
     stats: [
       { value: "4+", label: { es: "Años de experiencia", en: "Years of experience" } },
       { value: "20+", label: { es: "Tecnologías", en: "Technologies" } },
-      { value: "4", label: { es: "Proyectos destacados", en: "Featured projects" } },
+      { value: "5", label: { es: "Proyectos destacados", en: "Featured projects" } },
     ],
   },
   skills: {
     eyebrow: { es: "Con lo que trabajo", en: "What I work with" },
     title: { es: "Stack tecnológico", en: "Tech stack" },
     subtitle: {
-      es: "Tecnologías y herramientas que uso a diario para construir productos web, del frontend en TypeScript a la infraestructura en AWS.",
-      en: "The technologies and tools I use day to day to build web products, from TypeScript frontend to AWS infrastructure.",
+      es: "Tecnologías y herramientas que uso a diario para construir productos web y móviles, del frontend en TypeScript a las APIs y bases de datos.",
+      en: "The technologies and tools I use day to day to build web and mobile products, from TypeScript frontend to APIs and databases.",
     },
   },
   servicesSection: {
     eyebrow: { es: "Servicios", en: "Services" },
     title: { es: "Cómo puedo ayudarte", en: "How I can help" },
     subtitle: {
-      es: "Acompaño tu producto de principio a fin: del diseño de la interfaz a la lógica del servidor y el despliegue en la nube.",
-      en: "I support your product end to end: from interface design to server logic and cloud deployment.",
+      es: "Acompaño tu producto de principio a fin: de la interfaz a la lógica del servidor y la puesta en producción.",
+      en: "I support your product end to end: from the interface to server logic and going live.",
     },
   },
   approach: {
     eyebrow: { es: "Cómo construyo", en: "How I build" },
     title: { es: "Arquitectura & ingeniería", en: "Architecture & engineering" },
     subtitle: {
-      es: "Principios que aplico para entregar software robusto, observable y preparado para escalar en producción.",
-      en: "Principles I apply to ship robust, observable software ready to scale in production.",
+      es: "Principios que aplico para entregar software robusto, rápido y fácil de mantener.",
+      en: "Principles I apply to ship software that is robust, fast and easy to maintain.",
     },
   },
   projects: {
     eyebrow: { es: "Trabajo seleccionado", en: "Selected work" },
     title: { es: "Proyectos destacados", en: "Featured projects" },
     subtitle: {
-      es: "Una muestra de productos reales que he diseñado y desarrollado de extremo a extremo.",
-      en: "A selection of real products I've designed and built end to end.",
+      es: "Productos para clientes y proyectos propios que he desarrollado de extremo a extremo.",
+      en: "Client products and side projects I've built end to end.",
     },
     featured: { es: "Proyecto destacado", en: "Featured project" },
     visit: { es: "Visitar sitio", en: "Visit site" },
@@ -346,8 +377,8 @@ export const t = {
     eyebrow: { es: "Contacto", en: "Contact" },
     title: { es: "Hablemos", en: "Let's talk" },
     subtitle: {
-      es: "¿Tienes un proyecto o una vacante en mente? Elige el canal que prefieras y te respondo lo antes posible.",
-      en: "Got a project or a role in mind? Pick your preferred channel and I'll get back to you as soon as possible.",
+      es: "¿Tienes un proyecto o una vacante en mente? Elige el canal que prefieras y te respondo en menos de 24 horas.",
+      en: "Got a project or a role in mind? Pick your preferred channel and I'll get back to you within 24 hours.",
     },
   },
   footer: {
@@ -358,7 +389,7 @@ export const t = {
     navTitle: { es: "Navegación", en: "Navigation" },
     contactTitle: { es: "Contacto", en: "Contact" },
     socialTitle: { es: "Redes", en: "Social" },
-    badge: { es: "Disponible · remoto LATAM", en: "Available · remote LATAM" },
+    badge: { es: "Disponible · remoto desde Buenos Aires", en: "Available · remote from Buenos Aires" },
     built: { es: "Hecho con Next.js & cuidado por el detalle.", en: "Built with Next.js & care for the details." },
     rights: { es: "Todos los derechos reservados.", en: "All rights reserved." },
   },
