@@ -1,6 +1,6 @@
 # Portafolio — Daniel Cordero
 
-Portafolio personal de **Daniel Cordero**, *Senior Full-Stack Developer*. Versión rediseñada: moderna, profesional y visualmente atractiva, orientada a demostrar las competencias de roles full-stack senior (React/Next.js + Node/NestJS + AWS, Clean Architecture, DDD, event-driven).
+Portafolio personal de **Daniel Cordero**, *Senior Full-Stack Developer*. Versión rediseñada: moderna, profesional y visualmente atractiva, orientada a demostrar las competencias de roles full-stack senior (React/Next.js + Node/NestJS, Clean Architecture).
 
 ## ✨ Características
 
