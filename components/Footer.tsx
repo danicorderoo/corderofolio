@@ -28,7 +28,7 @@ const socials = [
   },
   {
     icon: MessageCircle,
-    href: "https://wa.me/5491138440047",
+    href: "https://wa.me/5491138440476",
     label: "WhatsApp",
     hover: "hover:border-ink hover:bg-accent-teal hover:text-ink",
   },

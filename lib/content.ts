@@ -277,9 +277,9 @@ export const contacts = [
     icon: "message-circle",
     color: "#3DDAD7",
     label: "WhatsApp",
-    value: "+54 9 11 3844-0047",
+    value: "+54 911 3844 0476",
     note: { es: "Consultas rápidas · respuesta < 24h", en: "Quick queries · reply < 24h" },
-    href: "https://wa.me/5491138440047",
+    href: "https://wa.me/5491138440476",
   },
   {
     icon: "mail",
