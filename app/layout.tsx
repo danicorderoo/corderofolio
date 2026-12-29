@@ -47,11 +47,7 @@ export const metadata: Metadata = {
     "MCP",
     "LLM",
   ],
-  alternates: {
-    canonical: "https://corderofolio.vercel.app",
-  },
   openGraph: {
-    url: "https://corderofolio.vercel.app",
     title: "Daniel Cordero — Semi Senior Full-Stack Developer",
     description:
       "Productos web y móviles de punta a punta con React, Next.js, React Native, Node.js y NestJS. MVPs para startups y desarrollo asistido por IA.",
