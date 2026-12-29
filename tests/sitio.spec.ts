@@ -127,6 +127,72 @@ test("en la primera visita en español solo se guarda el idioma elegido", async 
   expect(await escriturasRegistradas(page)).toEqual(["en"]);
 });
 
+test.describe("menú en el celular", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  const secciones = ["home", "skills", "projects", "services", "contact"] as const;
+  type Pagina = import("@playwright/test").Page;
+
+  // Los links de escritorio están ocultos en este tamaño: por rol solo aparecen los del menú.
+  const linkDelMenu = (page: Pagina, seccion: (typeof secciones)[number]) =>
+    page.locator("header").getByRole("link", { name: t.nav[seccion].es, exact: true });
+
+  const abrirMenu = async (page: Pagina) => {
+    await page.getByRole("button", { name: "Menu", exact: true }).click();
+    for (const seccion of secciones) await expect(linkDelMenu(page, seccion)).toBeVisible();
+  };
+
+  const esperarMenuCerrado = async (page: Pagina) => {
+    for (const seccion of secciones) await expect(linkDelMenu(page, seccion)).toBeHidden();
+  };
+
+  const tocarLogo = (page: Pagina) =>
+    page.locator("header").getByRole("link", { name: "DC", exact: true }).click();
+
+  const scroll = (page: Pagina) => page.evaluate(() => window.scrollY);
+
+  const irAbajo = async (page: Pagina) => {
+    await page.goto("/#contact");
+    await expect.poll(() => scroll(page)).toBeGreaterThan(844);
+  };
+
+  // El scroll es suave: hay que esperar a que termine.
+  const esperarInicio = async (page: Pagina) => {
+    await expect(page).toHaveURL(/#home$/);
+    await expect.poll(() => scroll(page)).toBe(0);
+  };
+
+  test("tocar el logo con el menú abierto lo cierra y va al inicio", async ({ page }) => {
+    await irAbajo(page);
+    await abrirMenu(page);
+
+    await tocarLogo(page);
+
+    await esperarMenuCerrado(page);
+    await esperarInicio(page);
+  });
+
+  test("tocar el logo con el menú cerrado va al inicio y no lo abre", async ({ page }) => {
+    await irAbajo(page);
+    await esperarMenuCerrado(page);
+
+    await tocarLogo(page);
+
+    await esperarInicio(page);
+    await esperarMenuCerrado(page);
+  });
+
+  test("tocar cada link del menú lo cierra", async ({ page }) => {
+    await page.goto("/");
+    for (const seccion of secciones) {
+      await abrirMenu(page);
+      await linkDelMenu(page, seccion).click();
+      await esperarMenuCerrado(page);
+      await expect(page).toHaveURL(new RegExp(`#${seccion}$`));
+    }
+  });
+});
+
 test("los canales de contacto apuntan a su destino", async ({ page }) => {
   await page.goto("/");
   for (const contacto of contacts) {
