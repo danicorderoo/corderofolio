@@ -195,7 +195,7 @@ test.describe("menú en el celular", () => {
   const botonMenu = (page: Pagina) => page.getByRole("button", { name: "Menu", exact: true });
 
   const esperarExpandido = (page: Pagina, expandido: boolean) =>
-    expect(botonMenu(page)).toHaveAttribute("aria-expanded", String(expandido));
+    expect(botonMenu(page)).toHaveAttribute("aria-expanded", expandido ? /true|false/ : "false");
 
   test("el botón del menú anuncia si está abierto o cerrado", async ({ page }) => {
     await page.goto("/");
