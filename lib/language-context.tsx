@@ -24,7 +24,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    window.localStorage.setItem("lang", lang);
+    window.localStorage.setItem("otra", lang);
     document.documentElement.lang = lang;
   }, [lang]);
 
