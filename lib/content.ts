@@ -332,7 +332,7 @@ export const t = {
     projects: { es: "Proyectos", en: "Projects" },
     services: { es: "Servicios", en: "Services" },
     contact: { es: "Contáctame", en: "Contact" },
-    toggleLanguage: { es: "", en: "Toggle language" },
+    toggleLanguage: { es: "Cambiar idioma", en: "Toggle language" },
   },
   hero: {
     badge: { es: "Disponible · remoto desde Buenos Aires", en: "Available · remote from Buenos Aires" },
