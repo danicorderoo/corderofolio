@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { Github, Linkedin, MessageCircle, Mail } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
 import { t } from "@/lib/content";
@@ -42,6 +43,10 @@ const socials = [
 
 export function Footer() {
   const { lang } = useLanguage();
+  // Se lee al montar: el HTML estático traería el año de publicación.
+  const [year, setYear] = useState<number>();
+
+  useEffect(() => setYear(new Date().getFullYear()), []);
 
   return (
     <footer className="relative overflow-hidden pt-14 sm:pt-20">
@@ -122,7 +127,7 @@ export function Footer() {
         {/* Bottom bar */}
         <div className="mt-10 flex flex-col gap-2 border-t-2 border-cream/15 pt-5 text-xs text-cream/40 sm:mt-14 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:pt-6">
           <p>
-            © 2026 Daniel Cordero. {t.footer.rights[lang]}
+            © {year && `${year} `}Daniel Cordero. {t.footer.rights[lang]}
           </p>
           <p>{t.footer.built[lang]}</p>
         </div>
