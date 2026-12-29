@@ -63,7 +63,7 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           <button
             onClick={toggle}
-            aria-label="Toggle language"
+            aria-label={t.nav.toggleLanguage[lang]}
             className="sticker bg-accent-teal transition-colors hover:bg-accent-yellow"
           >
             {lang === "es" ? "EN" : "ES"}

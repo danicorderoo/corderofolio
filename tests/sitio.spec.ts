@@ -46,15 +46,29 @@ test("muestra español por defecto y cambia a inglés", async ({ page }) => {
   await expect(titulo(page, "contact")).toHaveText(t.contact.title.es);
   await expect(page.locator("html")).toHaveAttribute("lang", "es");
 
-  await page.getByRole("button", { name: "Toggle language" }).click();
+  await page.getByRole("button", { name: "Cambiar idioma" }).click();
 
   await expect(titulo(page, "contact")).toHaveText(t.contact.title.en);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
 });
 
+test("el botón de idioma se anuncia en el idioma activo", async ({ page }) => {
+  await page.goto("/");
+  const boton = page.locator("header button").first();
+  await expect(boton).toHaveAttribute("aria-label", "Cambiar idioma");
+
+  await boton.click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(boton).toHaveAttribute("aria-label", "Toggle language");
+
+  await boton.click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "es");
+  await expect(boton).toHaveAttribute("aria-label", "Cambiar idioma");
+});
+
 test("recuerda el idioma elegido al recargar", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Toggle language" }).click();
+  await page.getByRole("button", { name: "Cambiar idioma" }).click();
   await expect(titulo(page, "contact")).toHaveText(t.contact.title.en);
   expect(await idiomaGuardado(page)).toBe("en");
 
@@ -66,10 +80,9 @@ test("recuerda el idioma elegido al recargar", async ({ page }) => {
 
 test("recuerda el español si se vuelve a elegir después del inglés", async ({ page }) => {
   await page.goto("/");
-  const boton = page.getByRole("button", { name: "Toggle language" });
-  await boton.click();
+  await page.getByRole("button", { name: "Cambiar idioma" }).click();
   await expect(titulo(page, "contact")).toHaveText(t.contact.title.en);
-  await boton.click();
+  await page.getByRole("button", { name: "Toggle language" }).click();
   await expect(titulo(page, "contact")).toHaveText(t.contact.title.es);
   expect(await idiomaGuardado(page)).toBe("es");
 
@@ -108,7 +121,7 @@ test("en la primera visita en español solo se guarda el idioma elegido", async 
   await registrarEscrituras(page);
   await page.goto("/");
   // El español ya viene del servidor: elegir EN asegura que la detección ya corrió.
-  await page.getByRole("button", { name: "Toggle language" }).click();
+  await page.getByRole("button", { name: "Cambiar idioma" }).click();
   await expect(titulo(page, "contact")).toHaveText(t.contact.title.en);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   expect(await escriturasRegistradas(page)).toEqual(["en"]);
