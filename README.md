@@ -62,3 +62,5 @@ Para editar textos, proyectos, skills o contactos, modifica un único archivo:
 ## ☁️ Deploy
 
 Listo para [Vercel](https://vercel.com/): conecta el repositorio e importa. No requiere configuración adicional.
+
+Cada merge a `master` se publica solo y después se prueba el sitio en producción (`pruebas-produccion/`).
