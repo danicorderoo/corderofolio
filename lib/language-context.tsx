@@ -24,14 +24,19 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    window.localStorage.setItem("lang", lang);
     document.documentElement.lang = lang;
   }, [lang]);
 
-  const toggle = () => setLang((prev) => (prev === "es" ? "en" : "es"));
+  // Se guarda solo al elegir: hacerlo al montar pisaría el idioma guardado.
+  const chooseLang = (next: Lang) => {
+    setLang(next);
+    window.localStorage.setItem("lang", next);
+  };
+
+  const toggle = () => chooseLang(lang === "es" ? "en" : "es");
 
   return (
-    <LanguageContext.Provider value={{ lang, toggle, setLang }}>
+    <LanguageContext.Provider value={{ lang, toggle, setLang: chooseLang }}>
       {children}
     </LanguageContext.Provider>
   );
