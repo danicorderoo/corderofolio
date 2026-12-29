@@ -191,6 +191,44 @@ test.describe("menú en el celular", () => {
       await expect(page).toHaveURL(new RegExp(`#${seccion}$`));
     }
   });
+
+  const botonMenu = (page: Pagina) => page.getByRole("button", { name: "Menu", exact: true });
+
+  const esperarExpandido = (page: Pagina, expandido: boolean) =>
+    expect(botonMenu(page)).toHaveAttribute("aria-expanded", String(expandido));
+
+  test("el botón del menú anuncia si está abierto o cerrado", async ({ page }) => {
+    await page.goto("/");
+    await esperarExpandido(page, false);
+
+    // `botonMenu` busca por nombre exacto: también comprueba que sigue siendo "Menu".
+    await abrirMenu(page);
+    await esperarExpandido(page, true);
+
+    await botonMenu(page).click();
+    await esperarMenuCerrado(page);
+    await esperarExpandido(page, false);
+  });
+
+  test("al tocar cada link del menú el botón queda como cerrado", async ({ page }) => {
+    await page.goto("/");
+    for (const seccion of secciones) {
+      await abrirMenu(page);
+      await esperarExpandido(page, true);
+      await linkDelMenu(page, seccion).click();
+      await esperarExpandido(page, false);
+    }
+  });
+
+  test("al tocar el logo con el menú abierto el botón queda como cerrado", async ({ page }) => {
+    await page.goto("/");
+    await abrirMenu(page);
+    await esperarExpandido(page, true);
+
+    await tocarLogo(page);
+
+    await esperarExpandido(page, false);
+  });
 });
 
 test.describe("año del pie de página", () => {
