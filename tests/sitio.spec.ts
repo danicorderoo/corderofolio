@@ -193,6 +193,42 @@ test.describe("menú en el celular", () => {
   });
 });
 
+test.describe("año del pie de página", () => {
+  test.use({ timezoneId: "America/Argentina/Buenos_Aires" });
+
+  const copyright = (page: import("@playwright/test").Page) =>
+    page.locator("footer p", { hasText: "©" });
+
+  test("en enero de 2027 muestra 2027, sin errores, también en inglés", async ({ page }) => {
+    const errores: string[] = [];
+    page.on("pageerror", (e) => errores.push(e.message));
+    await page.clock.setFixedTime(new Date("2027-01-15T12:00:00-03:00"));
+
+    await page.goto("/");
+
+    await expect(copyright(page)).toHaveText(`© 2027 Daniel Cordero. ${t.footer.rights.es}`);
+    await expect(page.locator("footer")).not.toContainText("2026");
+
+    await page.getByRole("button", { name: "Cambiar idioma" }).click();
+
+    await expect(copyright(page)).toHaveText(`© 2027 Daniel Cordero. ${t.footer.rights.en}`);
+    expect(errores).toEqual([]);
+  });
+
+  test("en 2026 muestra 2026", async ({ page }) => {
+    await page.clock.setFixedTime(new Date("2026-06-15T12:00:00-03:00"));
+    await page.goto("/");
+    await expect(copyright(page)).toHaveText(`© 2026 Daniel Cordero. ${t.footer.rights.es}`);
+  });
+
+  test("usa la hora local del visitante y no UTC", async ({ page }) => {
+    // En UTC ya es 1 de enero de 2027.
+    await page.clock.setFixedTime(new Date("2026-12-31T23:30:00-03:00"));
+    await page.goto("/");
+    await expect(copyright(page)).toHaveText(`© 2026 Daniel Cordero. ${t.footer.rights.es}`);
+  });
+});
+
 test("los canales de contacto apuntan a su destino", async ({ page }) => {
   await page.goto("/");
   for (const contacto of contacts) {
