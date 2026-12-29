@@ -276,6 +276,217 @@ test("los canales de contacto apuntan a su destino", async ({ page }) => {
   }
 });
 
+test.describe("ventana de Featured projects", () => {
+  type Pagina = import("@playwright/test").Page;
+  type Cuadro = {
+    textos: number[];
+    direcciones: number[];
+    capturaOpaca: boolean;
+    alto: number;
+    services: number;
+  };
+
+  const host = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+  const ventana = (page: Pagina) => page.locator("#projects .lg\\:col-span-8 > div");
+  const pestana = (page: Pagina, titulo: string) =>
+    page.locator("#projects").getByRole("tab", { name: titulo });
+  const captura = (page: Pagina, titulo: string) =>
+    page.locator(`#projects img[alt^="${titulo} —"]`);
+
+  /**
+   * Toma una muestra por cuadro. Con `elegir`, primero hace clic en esa pestaña
+   * dentro de la página, para no perder los primeros cuadros.
+   */
+  const muestrear = (page: Pagina, elegir: number | null, duracion: number) =>
+    page.evaluate(
+      async ({ elegir, duracion, datos }) => {
+        const opacidad = (el: Element | null | undefined) => {
+          let total = el ? 1 : 0;
+          for (let e = el; e; e = e.parentElement) {
+            const estilo = getComputedStyle(e);
+            total *= estilo.visibility === "hidden" ? 0 : Number(estilo.opacity);
+          }
+          return total;
+        };
+        const ventana = document.querySelector<HTMLElement>("#projects .lg\\:col-span-8 > div")!;
+        const buscar = (selector: string, texto: string) =>
+          Array.from(ventana.querySelectorAll(selector)).find((e) => e.textContent === texto);
+        const medir = () => ({
+          textos: datos.map((d) => opacidad(buscar("h3", d.titulo))),
+          direcciones: datos.map((d) => opacidad(buscar("span", d.host))),
+          capturaOpaca: Array.from(ventana.querySelectorAll("img")).some(
+            (img) => img.complete && img.naturalWidth > 0 && opacidad(img) > 0.99,
+          ),
+          alto: ventana.offsetHeight,
+          services:
+            document.querySelector("#services")!.getBoundingClientRect().top + window.scrollY,
+        });
+
+        if (elegir !== null) {
+          document.querySelectorAll<HTMLElement>('#projects [role="tab"]')[elegir].click();
+        }
+        const cuadros: ReturnType<typeof medir>[] = [];
+        const inicio = performance.now();
+        do {
+          await new Promise(requestAnimationFrame);
+          cuadros.push(medir());
+        } while (performance.now() - inicio < duracion);
+        return cuadros;
+      },
+      { elegir, duracion, datos: projects.map((p) => ({ titulo: p.title, host: host(p.url) })) },
+    ) as Promise<Cuadro[]>;
+
+  const predominante = (opacidades: number[]) => opacidades.indexOf(Math.max(...opacidades));
+
+  /** Lleva la ventana a la vista y espera a que termine de aparecer. */
+  const verVentana = async (page: Pagina) => {
+    await ventana(page).scrollIntoViewIfNeeded();
+    await expect.poll(async () => (await muestrear(page, null, 0))[0].textos[0]).toBe(1);
+  };
+
+  const esperarProyecto = (page: Pagina, i: number) =>
+    expect.poll(async () => (await muestrear(page, null, 0))[0].textos[i]).toBe(1);
+
+  for (const ancho of [1366, 390]) {
+    for (const lang of ["es", "en"] as const) {
+      test(`a ${ancho} px en ${lang} no cambia de alto, no mueve Servicios y no recorta`, async ({
+        page,
+      }) => {
+        await page.setViewportSize({ width: ancho, height: 844 });
+        await page.addInitScript((l) => window.localStorage.setItem("lang", l), lang);
+        await page.goto("/");
+        await expect(page.locator("html")).toHaveAttribute("lang", lang);
+        await verVentana(page);
+        const inicial = (await muestrear(page, null, 0))[0];
+
+        // Los 5 proyectos y de vuelta al primero.
+        for (const i of [1, 2, 3, 4, 0]) {
+          const cuadros = await muestrear(page, i, 500);
+          await esperarProyecto(page, i);
+          cuadros.push(...(await muestrear(page, null, 0)));
+          for (const cuadro of cuadros) {
+            expect(Math.abs(cuadro.alto - inicial.alto)).toBeLessThanOrEqual(1);
+            expect(Math.abs(cuadro.services - inicial.services)).toBeLessThanOrEqual(1);
+          }
+
+          const proyecto = projects[i];
+          const partes = [
+            ventana(page).getByRole("heading", { name: proyecto.title }),
+            ...proyecto.highlights.map((h) => ventana(page).getByText(h[lang], { exact: true })),
+            ...proyecto.stack.map((s) =>
+              ventana(page).getByText(s, { exact: true }).locator("visible=true"),
+            ),
+            ventana(page).getByRole("link", { name: t.projects.visit[lang] }),
+          ];
+          for (const parte of partes) {
+            // El mismo stack se repite en otros proyectos: cuenta el que está a la vista.
+            const elegido = parte.and(page.locator(":not([inert] *)"));
+            await expect(elegido).toHaveCount(1);
+            const caja = (await elegido.boundingBox())!;
+            const marco = (await ventana(page).boundingBox())!;
+            expect(caja.x).toBeGreaterThanOrEqual(marco.x - 1);
+            expect(caja.y).toBeGreaterThanOrEqual(marco.y - 1);
+            expect(caja.x + caja.width).toBeLessThanOrEqual(marco.x + marco.width + 1);
+            expect(caja.y + caja.height).toBeLessThanOrEqual(marco.y + marco.height + 1);
+          }
+        }
+      });
+    }
+  }
+
+  test("durante el cambio siempre hay texto visible y coincide con la dirección", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await verVentana(page);
+
+    for (const i of [1, 2, 3, 4, 0]) {
+      const cuadros = await muestrear(page, i, 500);
+      for (const { textos, direcciones } of cuadros) {
+        expect(Math.max(...textos)).toBeGreaterThan(0.4);
+        expect(predominante(direcciones)).toBe(predominante(textos));
+      }
+      await esperarProyecto(page, i);
+    }
+  });
+
+  test("mantiene la captura anterior hasta que la nueva cargó", async ({ page }) => {
+    let liberar = () => {};
+    const demora = new Promise<void>((resolve) => (liberar = resolve));
+    await page.route("**/_next/image**", async (route) => {
+      if (!route.request().url().includes("clubi")) await demora;
+      await route.continue();
+    });
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+    await verVentana(page);
+    await expect.poll(async () => (await muestrear(page, null, 0))[0].capturaOpaca).toBe(true);
+
+    const antes = await muestrear(page, 1, 600);
+    expect(antes.every((c) => c.capturaOpaca)).toBe(true);
+    await expect(captura(page, projects[0].title).locator("..")).toHaveCSS("opacity", "1");
+    await expect(captura(page, projects[1].title).locator("..")).toHaveCSS("opacity", "0");
+
+    const despues = muestrear(page, null, 1000);
+    liberar();
+    expect((await despues).every((c) => c.capturaOpaca)).toBe(true);
+    await expect(captura(page, projects[1].title).locator("..")).toHaveCSS("opacity", "1");
+    await expect(captura(page, projects[0].title).locator("..")).toHaveCSS("opacity", "0");
+  });
+
+  test("si una captura no carga, no deja la de otro proyecto", async ({ page }) => {
+    await page.route(/_next\/image.*Real-seguros/, (route) => route.abort());
+    await page.goto("/");
+    await verVentana(page);
+
+    await pestana(page, projects[1].title).click();
+
+    await expect(captura(page, projects[1].title).locator("..")).toHaveCSS("opacity", "1");
+    await expect(captura(page, projects[0].title).locator("..")).toHaveCSS("opacity", "0");
+  });
+
+  test("con movimiento reducido el cambio es inmediato", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    await verVentana(page);
+
+    for (const i of [1, 2, 3, 4, 0]) {
+      const titulo = ventana(page).locator("h3", { hasText: projects[i].title });
+      const [primero] = await muestrear(page, i, 0);
+      const alPrincipio = await titulo.boundingBox();
+      expect(primero.textos).toEqual(projects.map((_, j) => (j === i ? 1 : 0)));
+      expect(primero.direcciones).toEqual(primero.textos);
+      await muestrear(page, null, 400);
+      expect(await titulo.boundingBox()).toEqual(alPrincipio);
+    }
+  });
+
+  test("solo el proyecto elegido es accesible, con clic, mouse o teclado", async ({ page }) => {
+    await page.goto("/");
+    const seccion = page.locator("#projects");
+
+    const esperarSolo = async (proyecto: (typeof projects)[number]) => {
+      await expect(seccion.getByRole("heading", { level: 3 })).toHaveText([proyecto.title]);
+      const enlace = seccion.getByRole("link", { name: t.projects.visit.es });
+      await expect(enlace).toHaveCount(1);
+      await expect(enlace).toHaveAttribute("href", proyecto.url);
+    };
+
+    for (const elegir of ["click", "hover", "focus"] as const) {
+      for (const proyecto of [...projects].reverse()) {
+        await pestana(page, proyecto.title)[elegir]();
+        await esperarSolo(proyecto);
+      }
+    }
+
+    // Desde la última pestaña, Tab llega al enlace de su proyecto y no a uno oculto.
+    const ultimo = projects[projects.length - 1];
+    await pestana(page, ultimo.title).focus();
+    await page.keyboard.press("Tab");
+    await expect(seccion.getByRole("link", { name: t.projects.visit.es })).toBeFocused();
+    await esperarSolo(ultimo);
+  });
+});
+
 test("al elegir un proyecto se muestra el enlace a su sitio", async ({ page }) => {
   await page.goto("/");
   const seccion = page.locator("#projects");
