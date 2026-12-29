@@ -33,7 +33,7 @@ test("carga la página con todas las secciones y sin errores", async ({ page }) 
   expect(respuesta?.status()).toBe(200);
   await expect(page).toHaveTitle(/Daniel Cordero/);
   for (const id of ["home", "skills", "projects", "services", "contact"]) {
-    await expect(page.locator(`#${id}`)).toBeAttached();
+    await expect(page.locator(`#${id}`)).toBeVisible();
   }
   for (const proyecto of projects) {
     await expect(page.locator("#projects").getByText(proyecto.title, { exact: true }).first()).toBeAttached();

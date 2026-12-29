@@ -47,7 +47,12 @@ export const metadata: Metadata = {
     "MCP",
     "LLM",
   ],
+  // Fija a propósito: las direcciones que genera Vercel también apuntan a la principal.
+  alternates: {
+    canonical: "https://corderofolio.vercel.app/",
+  },
   openGraph: {
+    url: "https://corderofolio.vercel.app/",
     title: "Daniel Cordero — Semi Senior Full-Stack Developer",
     description:
       "Productos web y móviles de punta a punta con React, Next.js, React Native, Node.js y NestJS. MVPs para startups y desarrollo asistido por IA.",
