@@ -72,7 +72,6 @@ export function Navbar() {
           <button
             onClick={() => setOpen((o) => !o)}
             aria-label="Menu"
-            aria-expanded={open}
             className="grid h-9 w-9 place-items-center border-2 border-cream text-cream md:hidden"
           >
             {open ? <X size={18} /> : <Menu size={18} />}
