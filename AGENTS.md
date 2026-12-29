@@ -14,6 +14,7 @@ npm run build    # production build
 npm run start    # serve the build
 npm run lint     # next lint (next/core-web-vitals)
 npm run typecheck # tsc --noEmit
+npm run build && npm test # Playwright against the production build
 ```
 
 Use npm only (`npm ci`). `package-lock.json` is the single lockfile; do not add `yarn.lock`.
