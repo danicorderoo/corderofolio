@@ -27,6 +27,9 @@ npm install      # instalar dependencias
 npm run dev      # servidor de desarrollo (http://localhost:3000)
 npm run build    # build de producción
 npm run start    # servir el build
+npm run lint     # ESLint
+npm run typecheck  # tipos, sin compilar
+npm test         # tests con Playwright (requiere npm run build antes)
 ```
 
 ## 📁 Estructura
