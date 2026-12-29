@@ -38,6 +38,7 @@ export function Navbar() {
       >
         <a
           href="#home"
+          onClick={() => setOpen(false)}
           className="group flex items-center gap-3 text-lg"
         >
           <span className="grid h-9 w-9 -rotate-3 place-items-center border-2 border-ink bg-accent-yellow font-display text-sm text-ink shadow-hard-sm transition-transform group-hover:rotate-3">
