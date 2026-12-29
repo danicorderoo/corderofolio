@@ -15,6 +15,7 @@ npm run start    # serve the build
 npm run lint     # next lint (next/core-web-vitals)
 npm run typecheck # tsc --noEmit
 npm run build && npm test # Playwright against the production build
+npx playwright test -c pruebas-produccion # against https://corderofolio.vercel.app
 ```
 
 Use npm only (`npm ci`). `package-lock.json` is the single lockfile; do not add `yarn.lock`.
@@ -40,5 +41,6 @@ The whole site is one page (`app/page.tsx`) that composes section components in 
 
 ## Conventions
 
+- `pruebas-produccion/` runs against the live site after each deploy. Do not edit it as part of a ticket; keep section ids (`#home`, `#skills`, `#projects`, `#services`, `#contact`) stable, since it checks them.
 - Path alias `@/*` maps to the repo root (e.g. `@/lib/content`).
 - Site copy, commit messages, and README are written in Spanish; keep both `es` and `en` fields filled when adding content.
