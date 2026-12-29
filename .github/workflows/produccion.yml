@@ -1,0 +1,37 @@
+name: Pruebas en producción
+# Brokk busca su corrida por este nombre: no cambiarlo sin cambiar el core.
+run-name: Pruebas en producción ${{ github.event.client_payload.id || github.ref_name }}
+
+on:
+  repository_dispatch:
+    types: [pruebas-produccion]
+  # Para probar un cambio en las pruebas antes de mergearlo.
+  pull_request:
+    paths: ["pruebas-produccion/**", ".github/workflows/produccion.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  produccion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium-headless-shell
+      - name: Pruebas
+        id: pruebas
+        continue-on-error: true
+        run: npx playwright test -c pruebas-produccion
+      # Dos fallos seguidos: el sitio está roto. Si este paso no corrió y la corrida
+      # terminó mal, lo que falló fue la preparación. Brokk lee el resultado de acá.
+      - name: Repetición
+        if: steps.pruebas.outcome == 'failure'
+        run: sleep 20 && npx playwright test -c pruebas-produccion
