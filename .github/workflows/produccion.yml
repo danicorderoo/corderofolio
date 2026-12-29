@@ -24,8 +24,9 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      # Sin bajar un navegador: se usa el Chrome que ya trae la máquina. Esa descarga se colgó una vez.
       - run: npm ci
-      - run: npx playwright install --with-deps chromium-headless-shell
+        timeout-minutes: 3
       - name: Pruebas
         id: pruebas
         continue-on-error: true

@@ -13,5 +13,6 @@ export default defineConfig({
     ...devices["Desktop Chrome"],
     baseURL: process.env.PRUEBAS_URL ?? "https://corderofolio.vercel.app",
     locale: "es-AR",
+    channel: process.env.CI ? "chrome" : undefined,
   },
 });
