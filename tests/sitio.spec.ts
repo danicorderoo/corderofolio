@@ -99,8 +99,19 @@ test.describe("navegador en inglés", () => {
     await page.goto("/");
     await expect(titulo(page, "contact")).toHaveText(t.contact.title.en);
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
-    expect(await escriturasRegistradas(page)).not.toContain("es");
+    expect(await escriturasRegistradas(page)).toEqual([]);
+    expect(await idiomaGuardado(page)).toBeNull();
   });
+});
+
+test("en la primera visita en español solo se guarda el idioma elegido", async ({ page }) => {
+  await registrarEscrituras(page);
+  await page.goto("/");
+  // El español ya viene del servidor: elegir EN asegura que la detección ya corrió.
+  await page.getByRole("button", { name: "Toggle language" }).click();
+  await expect(titulo(page, "contact")).toHaveText(t.contact.title.en);
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  expect(await escriturasRegistradas(page)).toEqual(["en"]);
 });
 
 test("los canales de contacto apuntan a su destino", async ({ page }) => {
