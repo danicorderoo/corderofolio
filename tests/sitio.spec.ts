@@ -4,6 +4,26 @@ import { contacts, projects, t } from "../lib/content";
 const titulo = (page: import("@playwright/test").Page, id: string) =>
   page.locator(`#${id} h2`).first();
 
+const idiomaGuardado = (page: import("@playwright/test").Page) =>
+  page.evaluate(() => window.localStorage.getItem("lang"));
+
+type VentanaConRegistro = Window & { escriturasLang?: string[] };
+
+/** Registra los valores que la página escribe en la clave `lang`. Llamar antes de cargar. */
+const registrarEscrituras = (page: import("@playwright/test").Page) =>
+  page.addInitScript(() => {
+    const escrituras: string[] = [];
+    (window as VentanaConRegistro).escriturasLang = escrituras;
+    const original = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (clave, valor) {
+      if (clave === "lang") escrituras.push(valor);
+      original.call(this, clave, valor);
+    };
+  });
+
+const escriturasRegistradas = (page: import("@playwright/test").Page) =>
+  page.evaluate(() => (window as VentanaConRegistro).escriturasLang);
+
 test("carga la página con todas las secciones y sin errores", async ({ page }) => {
   const errores: string[] = [];
   page.on("pageerror", (e) => errores.push(e.message));
@@ -36,18 +56,50 @@ test("recuerda el idioma elegido al recargar", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Toggle language" }).click();
   await expect(titulo(page, "contact")).toHaveText(t.contact.title.en);
+  expect(await idiomaGuardado(page)).toBe("en");
 
   await page.reload();
 
   await expect(titulo(page, "contact")).toHaveText(t.contact.title.en);
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+});
+
+test("recuerda el español si se vuelve a elegir después del inglés", async ({ page }) => {
+  await page.goto("/");
+  const boton = page.getByRole("button", { name: "Toggle language" });
+  await boton.click();
+  await expect(titulo(page, "contact")).toHaveText(t.contact.title.en);
+  await boton.click();
+  await expect(titulo(page, "contact")).toHaveText(t.contact.title.es);
+  expect(await idiomaGuardado(page)).toBe("es");
+
+  await page.reload();
+
+  await expect(titulo(page, "contact")).toHaveText(t.contact.title.es);
+  await expect(page.locator("html")).toHaveAttribute("lang", "es");
+});
+
+test("con inglés guardado, la carga nunca escribe español", async ({ page }) => {
+  await page.addInitScript(() => window.localStorage.setItem("lang", "en"));
+  await registrarEscrituras(page);
+
+  await page.goto("/");
+
+  await expect(titulo(page, "contact")).toHaveText(t.contact.title.en);
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  expect(await escriturasRegistradas(page)).not.toContain("es");
+  expect(await idiomaGuardado(page)).toBe("en");
 });
 
 test.describe("navegador en inglés", () => {
   test.use({ locale: "en-US" });
 
   test("la primera visita se muestra en inglés", async ({ page }) => {
+    await registrarEscrituras(page);
     await page.goto("/");
     await expect(titulo(page, "contact")).toHaveText(t.contact.title.en);
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    expect(await escriturasRegistradas(page)).not.toContain("es");
   });
 });
 
