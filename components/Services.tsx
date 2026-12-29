@@ -34,7 +34,7 @@ export function Services() {
   const { lang } = useLanguage();
 
   return (
-    <section id="services" className="section">
+    <section id="services" className="section hidden">
       <Confetti variant="right" />
 
       <div className="container-app relative z-10">
