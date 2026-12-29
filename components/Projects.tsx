@@ -1,19 +1,40 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Check } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
 import { t, projects } from "@/lib/content";
 import { Reveal } from "./Reveal";
 import { Confetti } from "./memphis/Confetti";
 
+// Los 5 proyectos quedan superpuestos en la misma celda: el más largo define el alto.
+const stack = "grid grid-cols-[minmax(0,1fr)]";
+const layer =
+  "[grid-area:1/1] transition-[opacity,transform] duration-200 motion-reduce:transition-none";
+
+/** Oculta un proyecto no elegido, también para el teclado y los lectores de pantalla. */
+// React 18 escribe `inert=""` tal cual; los tipos de Next lo declaran booleano.
+const hidden = (on: boolean) =>
+  on ? {} : { inert: "" as unknown as boolean, "aria-hidden": true };
+
 export function Projects() {
   const { lang } = useLanguage();
   const [active, setActive] = useState(0);
   const project = projects[active];
-  const host = project.url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+
+  // Capturas que ya cargaron (o fallaron). Hasta entonces se sigue viendo la anterior.
+  const [ready, setReady] = useState<Record<number, boolean>>({});
+  const [shown, setShown] = useState(0);
+  if (ready[active] && shown !== active) setShown(active);
+  // Estables entre renders: si `onError` cambia, next/image vuelve a pedir la captura.
+  const markReady = useMemo(
+    () =>
+      projects.map(
+        (_, i) => () => setReady((r) => (r[i] ? r : { ...r, [i]: true })),
+      ),
+    [],
+  );
 
   return (
     <section id="projects" className="section">
@@ -103,91 +124,110 @@ export function Projects() {
                     <i className="block h-3 w-3 rounded-full bg-accent-yellow" />
                     <i className="block h-3 w-3 rounded-full bg-accent-teal" />
                   </span>
-                  <span className="min-w-0 flex-1 truncate border-2 border-cream/30 px-3 py-0.5 font-mono text-xs text-cream-dim">
-                    {host}
+                  <span
+                    className={`${stack} min-w-0 flex-1 border-2 border-cream/30 px-3 py-0.5 font-mono text-xs text-cream-dim`}
+                  >
+                    {projects.map((p, i) => (
+                      <span
+                        key={p.title}
+                        className={`${layer} truncate ${
+                          i === active ? "opacity-100" : "opacity-0"
+                        }`}
+                        {...hidden(i === active)}
+                      >
+                        {p.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+                      </span>
+                    ))}
                   </span>
                 </div>
 
                 <div className="relative aspect-[2/1] overflow-hidden border-b-2 border-cream">
-                  <AnimatePresence mode="popLayout">
-                    <motion.div
-                      key={project.title}
-                      className="absolute inset-0"
-                      initial={{ opacity: 0, x: 40 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      exit={{ opacity: 0, x: -40 }}
-                      transition={{ duration: 0.3, ease: "easeOut" }}
+                  {projects.map((p, i) => (
+                    <div
+                      key={p.title}
+                      // La nueva entra por encima ; la anterior se oculta recién cuando terminó.
+                      className={`absolute inset-0 transition-[opacity,transform] ease-out motion-reduce:transition-none ${
+                        i === shown
+                          ? "z-10 translate-x-0 opacity-100 duration-300"
+                          : "translate-x-10 opacity-0 delay-300 duration-0"
+                      }`}
+                      aria-hidden={i !== shown}
                     >
                       <Image
-                        src={project.image}
-                        alt={`${project.title} — ${project.tagline[lang]}`}
+                        src={p.image}
+                        alt={`${p.title} — ${p.tagline[lang]}`}
                         fill
                         sizes="(min-width: 1024px) 66vw, 100vw"
                         className="object-cover object-top"
+                        onLoad={markReady[i]}
+                        onError={markReady[i]}
                       />
-                    </motion.div>
-                  </AnimatePresence>
+                    </div>
+                  ))}
                 </div>
 
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={project.title}
-                    className="p-6 sm:p-8"
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <span
-                      className="sticker -rotate-2"
-                      style={{ backgroundColor: project.accent }}
+                <div className={stack}>
+                  {projects.map((p, i) => (
+                    <div
+                      key={p.title}
+                      className={`${layer} p-6 sm:p-8 ${
+                        i === active
+                          ? "translate-y-0 opacity-100"
+                          : "translate-y-2 opacity-0"
+                      }`}
+                      {...hidden(i === active)}
                     >
-                      {project.tagline[lang]}
-                    </span>
-                    <h3 className="mt-4 font-display text-3xl uppercase sm:text-4xl">
-                      {project.title}
-                    </h3>
-
-                    <ul className="mt-5 space-y-3">
-                      {project.highlights.map((h) => (
-                        <li
-                          key={h.en}
-                          className="flex items-start gap-2.5 text-sm leading-relaxed text-cream/80 sm:text-base"
-                        >
-                          <Check
-                            size={18}
-                            className="mt-0.5 shrink-0"
-                            style={{ color: project.accent }}
-                          />
-                          <span>{h[lang]}</span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-                      <div className="flex flex-wrap gap-2">
-                        {project.stack.map((s) => (
-                          <span
-                            key={s}
-                            className="rounded-full border-2 border-cream/30 px-3 py-1 text-xs text-cream/80"
-                          >
-                            {s}
-                          </span>
-                        ))}
-                      </div>
-                      <a
-                        href={project.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn-hard"
-                        style={{ backgroundColor: project.accent }}
+                      <span
+                        className="sticker -rotate-2"
+                        style={{ backgroundColor: p.accent }}
                       >
-                        {t.projects.visit[lang]}
-                        <ArrowUpRight size={16} />
-                      </a>
+                        {p.tagline[lang]}
+                      </span>
+                      <h3 className="mt-4 font-display text-3xl uppercase sm:text-4xl">
+                        {p.title}
+                      </h3>
+
+                      <ul className="mt-5 space-y-3">
+                        {p.highlights.map((h) => (
+                          <li
+                            key={h.en}
+                            className="flex items-start gap-2.5 text-sm leading-relaxed text-cream/80 sm:text-base"
+                          >
+                            <Check
+                              size={18}
+                              className="mt-0.5 shrink-0"
+                              style={{ color: p.accent }}
+                            />
+                            <span>{h[lang]}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+                        <div className="flex flex-wrap gap-2">
+                          {p.stack.map((s) => (
+                            <span
+                              key={s}
+                              className="rounded-full border-2 border-cream/30 px-3 py-1 text-xs text-cream/80"
+                            >
+                              {s}
+                            </span>
+                          ))}
+                        </div>
+                        <a
+                          href={p.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-hard"
+                          style={{ backgroundColor: p.accent }}
+                        >
+                          {t.projects.visit[lang]}
+                          <ArrowUpRight size={16} />
+                        </a>
+                      </div>
                     </div>
-                  </motion.div>
-                </AnimatePresence>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
