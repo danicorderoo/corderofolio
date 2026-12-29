@@ -2,6 +2,39 @@ import { expect, test } from "@playwright/test";
 
 const sitio = "https://corderofolio.vercel.app";
 
+// La raíz de producción, con o sin barra final.
+const raiz = new RegExp(`^${sitio.replaceAll(".", "\\.")}/?$`);
+
+test("la página principal declara una sola dirección canónica", async ({ page }) => {
+  await page.goto("/");
+
+  const canonica = page.locator('head link[rel="canonical"]');
+  await expect(canonica).toHaveCount(1);
+  await expect(canonica).toHaveAttribute("href", raiz);
+});
+
+test("la página principal declara un solo og:url", async ({ page }) => {
+  await page.goto("/");
+
+  const url = page.locator('head meta[property="og:url"]');
+  await expect(url).toHaveCount(1);
+  await expect(url).toHaveAttribute("content", raiz);
+});
+
+test("conserva los demás datos para compartir", async ({ page }) => {
+  await page.goto("/");
+
+  const datos = {
+    "og:title": "Daniel Cordero — Semi Senior Full-Stack Developer",
+    "og:description":
+      "Productos web y móviles de punta a punta con React, Next.js, React Native, Node.js y NestJS. MVPs para startups y desarrollo asistido por IA.",
+    "og:type": "website",
+  };
+  for (const [propiedad, valor] of Object.entries(datos)) {
+    await expect(page.locator(`head meta[property="${propiedad}"]`)).toHaveAttribute("content", valor);
+  }
+});
+
 test("robots.txt permite indexar todo y señala el sitemap", async ({ request }) => {
   const respuesta = await request.get("/robots.txt");
 
