@@ -39,7 +39,7 @@ export function SectionCut({
       ref={ref}
       aria-hidden
       data-cut={shape}
-      className={`pointer-events-none absolute inset-x-0 -top-0.5 z-0 h-10 overflow-hidden sm:h-14 ${className}`}
+      className={`pointer-events-none absolute inset-x-0 -top-0.5 z-0 h-10 overflow-hidden [overflow-anchor:none] sm:h-14 ${className}`}
     >
       <motion.div
         className="absolute -left-20 -right-20 inset-y-0"

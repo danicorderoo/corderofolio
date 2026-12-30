@@ -17,12 +17,30 @@ export function Navbar() {
   const { lang, toggle } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [current, setCurrent] = useState<string>(links[0].href);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 20);
+
+      // La línea no puede quedar sobre el scroll-padding-top (96px) de globals.css.
+      const line = Math.max(window.innerHeight / 3, 97);
+      const atEnd =
+        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const passed = links.filter((link) => {
+        const section = document.querySelector(link.href);
+        return section && section.getBoundingClientRect().top <= line;
+      });
+      const active = atEnd ? links[links.length - 1] : passed[passed.length - 1];
+      setCurrent((active ?? links[0]).href);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   return (
@@ -54,7 +72,10 @@ export function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="px-4 py-2 text-sm font-bold uppercase text-cream/75 transition-all hover:-rotate-1 hover:bg-accent-pink hover:text-ink"
+              aria-current={current === link.href ? "location" : undefined}
+              className={`px-4 py-2 text-sm font-bold uppercase transition-all hover:-rotate-1 hover:bg-accent-pink hover:text-ink ${
+                current === link.href ? "bg-accent-yellow text-ink" : "text-cream/75"
+              }`}
             >
               {t.nav[link.key][lang]}
             </a>
@@ -88,7 +109,10 @@ export function Navbar() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="px-4 py-3 text-sm font-bold uppercase text-cream/80 transition-colors hover:bg-accent-pink hover:text-ink"
+                aria-current={current === link.href ? "location" : undefined}
+                className={`px-4 py-3 text-sm font-bold uppercase transition-colors hover:bg-accent-pink hover:text-ink ${
+                  current === link.href ? "bg-accent-yellow text-ink" : "text-cream/80"
+                }`}
               >
                 {t.nav[link.key][lang]}
               </a>

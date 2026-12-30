@@ -276,6 +276,246 @@ test("los canales de contacto apuntan a su destino", async ({ page }) => {
   }
 });
 
+test.describe("copiar el email", () => {
+  type Pagina = import("@playwright/test").Page;
+  type VentanaConClics = Window & { clics: (string | null)[]; rechazos: number };
+
+  const email = contacts.find((c) => c.icon === "mail")!;
+  // El nombre cambia al copiar: se busca como el único botón de Contacto.
+  const boton = (page: Pagina) => page.locator("#contact").getByRole("button");
+  const estado = (page: Pagina) => page.locator("#contact").getByRole("status");
+  const enlace = (page: Pagina) =>
+    page.locator("#contact").getByRole("link", { name: email.label });
+  const tarjeta = (page: Pagina) =>
+    page.locator("#contact .card-hard").filter({ hasText: email.value });
+
+  /** Anota el `href` del enlace que recibe cada clic (o null) y evita que se abra. */
+  const registrarClics = (page: Pagina) =>
+    page.addInitScript(() => {
+      const ventana = window as unknown as VentanaConClics;
+      ventana.clics = [];
+      document.addEventListener(
+        "click",
+        (e) => {
+          const a = (e.target as Element).closest("a");
+          ventana.clics.push(a?.getAttribute("href") ?? null);
+          if (a) e.preventDefault();
+        },
+        true,
+      );
+    });
+  const clics = (page: Pagina) =>
+    page.evaluate(() => (window as unknown as VentanaConClics).clics);
+  const portapapeles = (page: Pagina) => page.evaluate(() => navigator.clipboard.readText());
+
+  /** Lleva la tarjeta a la vista y espera a que termine de aparecer. */
+  const verTarjeta = async (page: Pagina) => {
+    await tarjeta(page).scrollIntoViewIfNeeded();
+    const aparicion = tarjeta(page).locator("..");
+    await expect(aparicion).toHaveCSS("opacity", "1");
+    await expect(aparicion).toHaveCSS("transform", "none");
+  };
+
+  test.describe("con el portapapeles permitido", () => {
+    test.use({ permissions: ["clipboard-read", "clipboard-write"] });
+
+    test("copia la dirección exacta sin activar el enlace ni abrir otra pestaña", async ({
+      page,
+      context,
+    }) => {
+      await registrarClics(page);
+      await page.goto("/");
+      await page.evaluate(() => navigator.clipboard.writeText("otra cosa"));
+      await expect(boton(page)).toHaveText(t.contact.copy.es);
+
+      await boton(page).click();
+
+      await expect(boton(page)).toHaveText(t.contact.copied.es);
+      expect(await portapapeles(page)).toBe(email.value);
+      expect(await clics(page)).toEqual([null]);
+      expect(context.pages()).toHaveLength(1);
+    });
+
+    test("vuelve a Copiar a los 2 segundos del último toque y la región lo acompaña", async ({
+      page,
+    }) => {
+      await page.clock.install();
+      await page.goto("/");
+      await verTarjeta(page);
+      await expect(estado(page)).toHaveText("");
+      await page.clock.pauseAt(new Date(Date.now() + 60_000));
+
+      const tocar = async () => {
+        await boton(page).click();
+        // Ida y vuelta al portapapeles: la copia ya se resolvió antes de avanzar el reloj.
+        expect(await portapapeles(page)).toBe(email.value);
+        await expect(boton(page)).toHaveText(t.contact.copied.es);
+        await expect(estado(page)).toHaveText(t.contact.copied.es);
+      };
+      const esperarCopiado = async () => {
+        await expect(boton(page)).toHaveText(t.contact.copied.es);
+        await expect(estado(page)).toHaveText(t.contact.copied.es);
+      };
+      const esperarCopiar = async () => {
+        await expect(boton(page)).toHaveText(t.contact.copy.es);
+        await expect(estado(page)).toHaveText("");
+      };
+
+      await tocar();
+      await page.clock.runFor(1500);
+      await esperarCopiado();
+      await page.clock.runFor(1000);
+      await esperarCopiar();
+
+      await tocar();
+      await page.clock.runFor(1500);
+      await tocar();
+      await page.clock.runFor(1500);
+      await esperarCopiado();
+      await page.clock.runFor(1000);
+      await esperarCopiar();
+    });
+
+    test("en inglés dice Copy y Copied", async ({ page }) => {
+      await page.addInitScript(() => window.localStorage.setItem("lang", "en"));
+      await page.goto("/");
+      await expect(boton(page)).toHaveText(t.contact.copy.en);
+
+      await boton(page).click();
+
+      await expect(boton(page)).toHaveText(t.contact.copied.en);
+      await expect(estado(page)).toHaveText(t.contact.copied.en);
+    });
+
+    test("con Tab va del enlace al botón, y Enter y Espacio copian sin activar el enlace", async ({
+      page,
+    }) => {
+      await registrarClics(page);
+      await page.goto("/");
+      await verTarjeta(page);
+      await expect(page.locator("#contact a button")).toHaveCount(0);
+
+      await page.locator("#contact").getByRole("link", { name: contacts[0].label }).focus();
+      await page.keyboard.press("Tab");
+      await expect(enlace(page)).toBeFocused();
+      await page.keyboard.press("Tab");
+      await expect(boton(page)).toBeFocused();
+
+      for (const tecla of ["Enter", "Space"]) {
+        await page.evaluate(() => navigator.clipboard.writeText("otra cosa"));
+        await page.keyboard.press(tecla);
+        await expect.poll(() => portapapeles(page)).toBe(email.value);
+      }
+      expect(await clics(page)).toEqual([null, null]);
+    });
+
+    for (const ancho of [390, 1366]) {
+      for (const lang of ["es", "en"] as const) {
+        test(`a ${ancho} px en ${lang} hay un solo botón, sin tapar textos ni salirse`, async ({
+          page,
+        }) => {
+          await page.setViewportSize({ width: ancho, height: 844 });
+          await page.addInitScript((l) => window.localStorage.setItem("lang", l), lang);
+          await page.goto("/");
+          await expect(page.locator("html")).toHaveAttribute("lang", lang);
+          await verTarjeta(page);
+          await expect(boton(page)).toHaveCount(1);
+          await expect(tarjeta(page).getByRole("button")).toHaveCount(1);
+
+          const comprobar = async () => {
+            // Posiciones de maquetado: no las altera la rotación de la tarjeta.
+            const { marco, caja, textos } = await tarjeta(page).evaluate((el) => {
+              const medir = (e: Element) => {
+                const h = e as HTMLElement;
+                return { arriba: h.offsetTop, izq: h.offsetLeft, ancho: h.offsetWidth, alto: h.offsetHeight };
+              };
+              return {
+                marco: { ancho: (el as HTMLElement).clientWidth, alto: (el as HTMLElement).clientHeight },
+                caja: medir(el.querySelector("button")!),
+                textos: Array.from(el.querySelectorAll("h3, p"), medir),
+              };
+            });
+            expect(caja.izq).toBeGreaterThanOrEqual(0);
+            expect(caja.izq + caja.ancho).toBeLessThanOrEqual(marco.ancho);
+            expect(caja.arriba + caja.alto).toBeLessThanOrEqual(marco.alto);
+            expect(textos).toHaveLength(3);
+            for (const texto of textos) {
+              expect(texto.arriba + texto.alto).toBeLessThanOrEqual(caja.arriba);
+            }
+          };
+
+          await comprobar();
+          await boton(page).click();
+          await expect(boton(page)).toHaveText(t.contact.copied[lang]);
+          await comprobar();
+        });
+      }
+    }
+  });
+
+  for (const caso of ["rechaza la copia", "no existe"] as const) {
+    test(`si el portapapeles ${caso}, no dice Copiado ni hay errores`, async ({ page }) => {
+      const errores: string[] = [];
+      page.on("pageerror", (e) => errores.push(e.message));
+      await page.addInitScript((existe) => {
+        const ventana = window as unknown as VentanaConClics;
+        ventana.rechazos = 0;
+        const rechazar = () => {
+          ventana.rechazos++;
+          return Promise.reject(new DOMException("denegado", "NotAllowedError"));
+        };
+        Object.defineProperty(navigator, "clipboard", {
+          value: existe ? { writeText: rechazar } : undefined,
+        });
+      }, caso === "rechaza la copia");
+      await page.goto("/");
+
+      await boton(page).click();
+      // Da tiempo a que un error o un cambio de texto lleguen a la página.
+      await page.waitForTimeout(300);
+
+      expect(await page.evaluate(() => (window as unknown as VentanaConClics).rechazos)).toBe(
+        caso === "rechaza la copia" ? 1 : 0,
+      );
+      await expect(boton(page)).toHaveText(t.contact.copy.es);
+      await expect(estado(page)).toHaveText("");
+      expect(errores).toEqual([]);
+    });
+  }
+
+  test("el resto de la tarjeta sigue siendo el enlace mailto", async ({ page }) => {
+    await registrarClics(page);
+    await page.goto("/");
+    await verTarjeta(page);
+
+    // El mouse encima endereza la tarjeta: recién ahí su caja coincide con los bordes.
+    await tarjeta(page).hover();
+    await page.waitForTimeout(400);
+    const marco = (await tarjeta(page).boundingBox())!;
+    const copiar = (await boton(page).boundingBox())!;
+    const centro = async (selector: string) => {
+      const caja = (await enlace(page).locator(selector).first().boundingBox())!;
+      return [caja.x + caja.width / 2, caja.y + caja.height / 2];
+    };
+    const margen = 5;
+    const puntos = [
+      await centro("svg"),
+      await centro("h3"),
+      await centro("p"),
+      [marco.x + margen, marco.y + margen],
+      [marco.x + marco.width - margen, marco.y + margen],
+      [marco.x + margen, marco.y + marco.height - margen],
+      [marco.x + marco.width - margen, marco.y + marco.height - margen],
+      // Al lado y debajo del botón.
+      [copiar.x + copiar.width + margen, copiar.y + copiar.height / 2],
+      [copiar.x + copiar.width / 2, copiar.y + copiar.height + margen],
+    ];
+    for (const [x, y] of puntos) await page.mouse.click(x, y);
+
+    expect(await clics(page)).toEqual(puntos.map(() => email.href));
+  });
+});
+
 test.describe("ventana de Featured projects", () => {
   type Pagina = import("@playwright/test").Page;
   type Cuadro = {
@@ -485,6 +725,93 @@ test.describe("ventana de Featured projects", () => {
     await expect(seccion.getByRole("link", { name: t.projects.visit.es })).toBeFocused();
     await esperarSolo(ultimo);
   });
+});
+
+test.describe("volver arriba desde el pie", () => {
+  type Pagina = import("@playwright/test").Page;
+
+  const enlace = (page: Pagina, lang: "es" | "en") =>
+    page.locator("footer").getByRole("link", { name: t.footer.backToTop[lang], exact: true });
+  const scroll = (page: Pagina) => page.evaluate(() => window.scrollY);
+
+  const irAlFinal = async (page: Pagina) => {
+    await page.goto("/");
+    await page.evaluate(() =>
+      window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }),
+    );
+    await expect.poll(() => scroll(page)).toBeGreaterThan(0);
+  };
+
+  test("hay un único enlace visible y cambia con el idioma", async ({ page }) => {
+    await page.goto("/");
+    await expect(enlace(page, "es")).toHaveCount(1);
+    await expect(enlace(page, "es")).toBeVisible();
+    await expect(enlace(page, "es")).toHaveText("Volver arriba");
+
+    await page.getByRole("button", { name: "Cambiar idioma" }).click();
+
+    await expect(enlace(page, "en")).toHaveCount(1);
+    await expect(enlace(page, "en")).toBeVisible();
+    await expect(enlace(page, "en")).toHaveText("Back to top");
+    await expect(page.getByText("Volver arriba")).toHaveCount(0);
+  });
+
+  test("al hacer clic desde el final llega al inicio", async ({ page }) => {
+    await irAlFinal(page);
+    await enlace(page, "es").click();
+    // El scroll es suave: hay que esperar a que termine.
+    await expect.poll(() => scroll(page)).toBe(0);
+  });
+
+  test("con el foco en el enlace, Enter lleva al inicio", async ({ page }) => {
+    await irAlFinal(page);
+    await enlace(page, "es").focus();
+    await expect(enlace(page, "es")).toBeFocused();
+    expect(await scroll(page)).toBeGreaterThan(0);
+
+    await page.keyboard.press("Enter");
+
+    await expect.poll(() => scroll(page)).toBe(0);
+  });
+
+  for (const lang of ["es", "en"] as const) {
+    test(`a 390 px en ${lang} entra en la pantalla y no se superpone`, async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.addInitScript((l) => window.localStorage.setItem("lang", l), lang);
+      await page.goto("/");
+      await expect(page.locator("html")).toHaveAttribute("lang", lang);
+      await expect(enlace(page, lang)).toBeVisible();
+
+      const { caja, otras, pantalla } = await enlace(page, lang).evaluate((el) => {
+        // Todo enlace o elemento con texto propio del pie, salvo el que se mide.
+        const otros = Array.from(document.querySelectorAll("footer *")).filter(
+          (e) =>
+            !el.contains(e) &&
+            (e.tagName === "A" ||
+              Array.from(e.childNodes).some(
+                (n) => n.nodeType === Node.TEXT_NODE && n.textContent?.trim(),
+              )),
+        );
+        return {
+          caja: el.getBoundingClientRect().toJSON() as DOMRect,
+          otras: otros.map((e) => e.getBoundingClientRect().toJSON() as DOMRect),
+          pantalla: document.documentElement.clientWidth,
+        };
+      });
+
+      expect(caja.left).toBeGreaterThanOrEqual(0);
+      expect(caja.right).toBeLessThanOrEqual(pantalla);
+      expect(otras.length).toBeGreaterThan(0);
+      for (const otra of otras) {
+        const separadas =
+          otra.right <= caja.left ||
+          otra.left >= caja.right ||
+          otra.bottom <= caja.top ||
+          otra.top >= caja.bottom;
+        expect(separadas).toBe(true);
+      }
+    });
+  }
 });
 
 test("al elegir un proyecto se muestra el enlace a su sitio", async ({ page }) => {
