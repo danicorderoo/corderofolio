@@ -309,23 +309,7 @@ export const contacts = [
   },
 ];
 
-export const marqueeStack = [
-  "React",
-  "Next.js",
-  "NestJS",
-  "TypeScript",
-  "Node.js",
-  "React Native",
-  "Docker",
-  "PostgreSQL",
-  "Claude · MCP",
-];
-
 export const t = {
-  marqueeCta: {
-    es: ["Hablemos", "Disponible remoto", "Full-Stack", "Open to work"],
-    en: ["Let's talk", "Available remote", "Full-Stack", "Open to work"],
-  },
   nav: {
     home: { es: "Inicio", en: "Home" },
     skills: { es: "Stack", en: "Stack" },

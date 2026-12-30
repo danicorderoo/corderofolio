@@ -5,6 +5,7 @@ import { Github, Linkedin, MessageCircle, Mail } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
 import { t } from "@/lib/content";
 import { Confetti } from "./memphis/Confetti";
+import { SectionCut } from "./memphis/SectionCut";
 
 const navLinks = [
   { href: "#home", key: "home" as const },
@@ -49,11 +50,8 @@ export function Footer() {
   useEffect(() => setYear(new Date().getFullYear()), []);
 
   return (
-    <footer className="relative overflow-hidden pt-14 sm:pt-20">
-      <div
-        className="divider-zig absolute inset-x-0 top-0"
-        style={{ "--zig-color": "#FF4FA3" } as React.CSSProperties}
-      />
+    <footer className="relative bg-ink pt-20 sm:pt-28">
+      <SectionCut shape="circles" className="text-cream" />
       <Confetti variant="footer" />
 
       <div className="container-app relative z-10">
@@ -82,7 +80,7 @@ export function Footer() {
 
           {/* Navigation */}
           <div>
-            <h3 className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-cream/40 sm:mb-4">
+            <h3 className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-cream/60 sm:mb-4">
               {t.footer.navTitle[lang]}
             </h3>
             <ul className="space-y-2.5">
@@ -101,7 +99,7 @@ export function Footer() {
 
           {/* Social */}
           <div className="col-span-2 lg:col-span-1">
-            <h3 className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-cream/40 sm:mb-4">
+            <h3 className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-cream/60 sm:mb-4">
               {t.footer.socialTitle[lang]}
             </h3>
             <div className="flex flex-wrap gap-2">
@@ -125,7 +123,7 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-10 flex flex-col gap-2 border-t-2 border-cream/15 pt-5 text-xs text-cream/40 sm:mt-14 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:pt-6">
+        <div className="mt-10 flex flex-col gap-2 border-t-2 border-cream/15 pt-5 text-xs text-cream/60 sm:mt-14 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:pt-6">
           <p>
             © {year && `${year} `}Daniel Cordero. {t.footer.rights[lang]}
           </p>

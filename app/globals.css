@@ -94,14 +94,6 @@ body {
     color: transparent;
     -webkit-text-stroke: 2px rgba(247, 239, 224, 0.22);
   }
-
-  .marquee {
-    @apply relative flex select-none overflow-hidden border-y-2 border-ink py-3;
-  }
-
-  .marquee-track {
-    @apply flex shrink-0 animate-marquee items-center gap-6 whitespace-nowrap pr-6 will-change-transform;
-  }
 }
 
 /* Separador zigzag; color vía --zig-color */

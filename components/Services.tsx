@@ -14,6 +14,7 @@ import { useLanguage } from "@/lib/language-context";
 import { t, services, principles } from "@/lib/content";
 import { Reveal } from "./Reveal";
 import { Confetti } from "./memphis/Confetti";
+import { SectionCut } from "./memphis/SectionCut";
 
 const serviceIcons = {
   layout: Layout,
@@ -34,7 +35,8 @@ export function Services() {
   const { lang } = useLanguage();
 
   return (
-    <section id="services" className="section">
+    <section id="services" className="section bg-accent-pink">
+      <SectionCut shape="diagonal" className="text-bg-soft" />
       <Confetti variant="right" />
 
       <div className="container-app relative z-10">
@@ -42,8 +44,8 @@ export function Services() {
           <span className="section-eyebrow -rotate-1 !bg-accent-teal">
             {t.servicesSection.eyebrow[lang]}
           </span>
-          <h2 className="section-title">{t.servicesSection.title[lang]}</h2>
-          <p className="mt-4 text-sm text-cream-dim sm:text-base">
+          <h2 className="section-title text-ink">{t.servicesSection.title[lang]}</h2>
+          <p className="mt-4 text-sm text-ink sm:text-base">
             {t.servicesSection.subtitle[lang]}
           </p>
         </Reveal>
@@ -107,7 +109,7 @@ export function Services() {
             />
           </div>
 
-          <div className="grid gap-x-8 gap-y-7 sm:grid-cols-2">
+          <div className="grid gap-x-8 gap-y-7 text-ink sm:grid-cols-2">
             {principles.map((principle, i) => {
               const Icon =
                 principleIcons[principle.icon as keyof typeof principleIcons];
@@ -125,7 +127,7 @@ export function Services() {
                     <h4 className="font-display text-sm uppercase">
                       {principle.title[lang]}
                     </h4>
-                    <p className="mt-1.5 text-sm leading-relaxed text-cream-dim">
+                    <p className="mt-1.5 text-sm leading-relaxed">
                       {principle.desc[lang]}
                     </p>
                   </div>

@@ -55,10 +55,6 @@ const config: Config = {
           "0%, 100%": { transform: "translateY(0)" },
           "50%": { transform: "translateY(-12px)" },
         },
-        marquee: {
-          "0%": { transform: "translateX(0)" },
-          "100%": { transform: "translateX(-50%)" },
-        },
         wiggle: {
           "0%, 100%": { transform: "rotate(-2deg)" },
           "50%": { transform: "rotate(2deg)" },
@@ -66,8 +62,6 @@ const config: Config = {
       },
       animation: {
         float: "float 6s ease-in-out infinite",
-        marquee: "marquee 24s linear infinite",
-        "marquee-slow": "marquee 40s linear infinite",
         wiggle: "wiggle 4s ease-in-out infinite",
         "spin-slow": "spin 24s linear infinite",
       },

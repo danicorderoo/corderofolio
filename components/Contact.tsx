@@ -5,6 +5,7 @@ import { useLanguage } from "@/lib/language-context";
 import { t, contacts } from "@/lib/content";
 import { Reveal } from "./Reveal";
 import { Confetti } from "./memphis/Confetti";
+import { SectionCut } from "./memphis/SectionCut";
 
 const icons = {
   "message-circle": MessageCircle,
@@ -16,7 +17,8 @@ export function Contact() {
   const { lang } = useLanguage();
 
   return (
-    <section id="contact" className="section">
+    <section id="contact" className="section bg-cream">
+      <SectionCut shape="step" className="text-accent-pink" />
       <Confetti variant="center" />
 
       <div className="container-app relative z-10">
@@ -24,10 +26,10 @@ export function Contact() {
           <span className="section-eyebrow rotate-1 !bg-accent-orange">
             {t.contact.eyebrow[lang]}
           </span>
-          <h2 className="section-title text-hard-shadow">
+          <h2 className="section-title text-hard-shadow text-ink">
             {t.contact.title[lang]}
           </h2>
-          <p className="mt-4 text-sm text-cream-dim sm:text-base">
+          <p className="mt-4 text-sm text-ink sm:text-base">
             {t.contact.subtitle[lang]}
           </p>
         </Reveal>
