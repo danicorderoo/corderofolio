@@ -375,6 +375,8 @@ export const t = {
       es: "¿Tienes un proyecto o una vacante en mente? Elige el canal que prefieras y te respondo en menos de 24 horas.",
       en: "Got a project or a role in mind? Pick your preferred channel and I'll get back to you within 24 hours.",
     },
+    copy: { es: "Copiar", en: "Copy" },
+    copied: { es: "Copiado", en: "Copied" },
   },
   footer: {
     tagline: {

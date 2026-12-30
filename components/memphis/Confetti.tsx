@@ -18,7 +18,9 @@ export function Confetti({ variant }: { variant: Variant }) {
   return (
     <div
       aria-hidden
-      className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+      // Sin anclaje de scroll: si el navegador se ancla a un adorno animado,
+      // no conserva la posición al redimensionar.
+      className="pointer-events-none absolute inset-0 z-0 overflow-hidden [overflow-anchor:none]"
     >
       {variant === "hero" && (
         <>
