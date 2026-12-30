@@ -6,7 +6,7 @@ Portafolio personal de **Daniel Cordero**, *Full-Stack Developer* en Buenos Aire
 
 - **Stack por categorías** — Frontend, Backend & APIs, IA & Agentes, Pagos & integraciones, Bases de datos, Herramientas & rendimiento.
 - **Cómo construyo** — código mantenible, desarrollo asistido por IA, rendimiento & SEO, entregas ágiles.
-- **Diseño Memphis 80s/90s** — maximalismo sobre fondo oscuro cálido: bordes gruesos, sombras duras, confetti geométrico, stickers rotados, marquees y grano de película.
+- **Diseño Memphis 80s/90s** — maximalismo cálido: secciones de colores alternados con cortes geométricos, bordes gruesos, sombras duras, confetti, stickers rotados y grano de película.
 - **Bilingüe (ES / EN)** — toggle de idioma con persistencia en `localStorage` y autodetección por navegador.
 - **Animaciones suaves** — entradas al hacer scroll y micro-interacciones con Framer Motion.
 - **100% responsivo** — móvil, tablet y desktop, con menú hamburguesa en móvil.
@@ -48,7 +48,7 @@ components/
   Contact.tsx       # canales de contacto
   Footer.tsx        # pie de página
   Reveal.tsx        # helper de animación al hacer scroll
-  memphis/          # decoración: Shapes, Confetti, Marquee, MarqueeCta
+  memphis/          # decoración: Shapes, Confetti, SectionCut
 lib/
   content.ts        # contenido bilingüe (datos + textos)
   language-context.tsx  # estado de idioma

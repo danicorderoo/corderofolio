@@ -19,7 +19,7 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-0 items-center overflow-hidden pb-14 pt-24 sm:min-h-screen sm:pb-16 sm:pt-32"
+      className="relative flex min-h-0 items-center overflow-hidden bg-bg pb-14 pt-24 sm:min-h-screen sm:pb-16 sm:pt-32"
     >
       <Confetti variant="hero" />
 

@@ -7,6 +7,7 @@ import { useLanguage } from "@/lib/language-context";
 import { t, projects } from "@/lib/content";
 import { Reveal } from "./Reveal";
 import { Confetti } from "./memphis/Confetti";
+import { SectionCut } from "./memphis/SectionCut";
 
 // Los 5 proyectos quedan superpuestos en la misma celda: el más largo define el alto.
 const stack = "grid grid-cols-[minmax(0,1fr)]";
@@ -37,7 +38,8 @@ export function Projects() {
   );
 
   return (
-    <section id="projects" className="section">
+    <section id="projects" className="section bg-bg-soft">
+      <SectionCut shape="diagonal" className="text-accent-orange" />
       <Confetti variant="left" />
 
       <div className="container-app relative z-10">

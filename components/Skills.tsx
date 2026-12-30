@@ -13,6 +13,7 @@ import { useLanguage } from "@/lib/language-context";
 import { t, skillGroups } from "@/lib/content";
 import { Reveal } from "./Reveal";
 import { Confetti } from "./memphis/Confetti";
+import { SectionCut } from "./memphis/SectionCut";
 
 const icons = {
   layout: Layout,
@@ -28,14 +29,15 @@ export function Skills() {
   const { lang } = useLanguage();
 
   return (
-    <section id="skills" className="section">
+    <section id="skills" className="section bg-accent-orange">
+      <SectionCut shape="step" className="text-bg" />
       <Confetti variant="center" />
 
       <div className="container-app relative z-10">
         <Reveal className="mx-auto max-w-2xl text-center">
           <span className="section-eyebrow -rotate-2">{t.skills.eyebrow[lang]}</span>
-          <h2 className="section-title">{t.skills.title[lang]}</h2>
-          <p className="mt-4 text-sm text-cream-dim sm:text-base">
+          <h2 className="section-title text-ink">{t.skills.title[lang]}</h2>
+          <p className="mt-4 text-sm text-ink sm:text-base">
             {t.skills.subtitle[lang]}
           </p>
         </Reveal>
