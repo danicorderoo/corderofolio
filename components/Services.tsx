@@ -36,7 +36,7 @@ export function Services() {
 
   return (
     <section id="services" className="section bg-accent-pink">
-      <SectionCut shape="step" className="text-bg-soft" />
+      <SectionCut shape="diagonal" className="text-bg-soft" />
       <Confetti variant="right" />
 
       <div className="container-app relative z-10">

@@ -39,7 +39,7 @@ export function Projects() {
 
   return (
     <section id="projects" className="section bg-bg-soft">
-      <SectionCut shape="diagonal" className="text-accent-orange" />
+      <SectionCut shape="circles" className="text-accent-orange" />
       <Confetti variant="left" />
 
       <div className="container-app relative z-10">

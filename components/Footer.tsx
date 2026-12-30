@@ -51,7 +51,7 @@ export function Footer() {
 
   return (
     <footer className="relative bg-ink pt-20 sm:pt-28">
-      <SectionCut shape="step" className="text-cream" />
+      <SectionCut shape="circles" className="text-cream" />
       <Confetti variant="footer" />
 
       <div className="container-app relative z-10">

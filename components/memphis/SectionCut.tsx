@@ -12,6 +12,14 @@ const shapes = {
     backgroundColor: "currentColor",
     clipPath: "polygon(0 0, 100% 0, 100% 15%, 0 100%)",
   },
+  // Franja recta de 8px y, debajo, semicírculos de 28px de radio.
+  circles: {
+    backgroundImage:
+      "linear-gradient(currentColor, currentColor), radial-gradient(circle at 50% 0, currentColor 28px, transparent 28.5px)",
+    backgroundSize: "100% 8px, 56px 28px",
+    backgroundPosition: "0 0, 0 8px",
+    backgroundRepeat: "no-repeat, repeat-x",
+  },
 };
 
 /**
