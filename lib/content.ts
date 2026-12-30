@@ -389,5 +389,6 @@ export const t = {
     badge: { es: "Disponible · remoto desde Buenos Aires", en: "Available · remote from Buenos Aires" },
     built: { es: "Hecho con Next.js & cuidado por el detalle.", en: "Built with Next.js & care for the details." },
     rights: { es: "Todos los derechos reservados.", en: "All rights reserved." },
+    backToTop: { es: "Volver arriba", en: "Back to top" },
   },
 };

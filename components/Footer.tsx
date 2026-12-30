@@ -122,6 +122,16 @@ export function Footer() {
           </div>
         </div>
 
+        {/* Back to top */}
+        <div className="mt-8 sm:mt-10">
+          <a
+            href="#home"
+            className="text-sm text-cream/70 transition-colors hover:text-accent-pink"
+          >
+            {t.footer.backToTop[lang]}
+          </a>
+        </div>
+
         {/* Bottom bar */}
         <div className="mt-10 flex flex-col gap-2 border-t-2 border-cream/15 pt-5 text-xs text-cream/60 sm:mt-14 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:pt-6">
           <p>

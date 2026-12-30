@@ -727,6 +727,93 @@ test.describe("ventana de Featured projects", () => {
   });
 });
 
+test.describe("volver arriba desde el pie", () => {
+  type Pagina = import("@playwright/test").Page;
+
+  const enlace = (page: Pagina, lang: "es" | "en") =>
+    page.locator("footer").getByRole("link", { name: t.footer.backToTop[lang], exact: true });
+  const scroll = (page: Pagina) => page.evaluate(() => window.scrollY);
+
+  const irAlFinal = async (page: Pagina) => {
+    await page.goto("/");
+    await page.evaluate(() =>
+      window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }),
+    );
+    await expect.poll(() => scroll(page)).toBeGreaterThan(0);
+  };
+
+  test("hay un único enlace visible y cambia con el idioma", async ({ page }) => {
+    await page.goto("/");
+    await expect(enlace(page, "es")).toHaveCount(1);
+    await expect(enlace(page, "es")).toBeVisible();
+    await expect(enlace(page, "es")).toHaveText("Volver arriba");
+
+    await page.getByRole("button", { name: "Cambiar idioma" }).click();
+
+    await expect(enlace(page, "en")).toHaveCount(1);
+    await expect(enlace(page, "en")).toBeVisible();
+    await expect(enlace(page, "en")).toHaveText("Back to top");
+    await expect(page.getByText("Volver arriba")).toHaveCount(0);
+  });
+
+  test("al hacer clic desde el final llega al inicio", async ({ page }) => {
+    await irAlFinal(page);
+    await enlace(page, "es").click();
+    // El scroll es suave: hay que esperar a que termine.
+    await expect.poll(() => scroll(page)).toBe(0);
+  });
+
+  test("con el foco en el enlace, Enter lleva al inicio", async ({ page }) => {
+    await irAlFinal(page);
+    await enlace(page, "es").focus();
+    await expect(enlace(page, "es")).toBeFocused();
+    expect(await scroll(page)).toBeGreaterThan(0);
+
+    await page.keyboard.press("Enter");
+
+    await expect.poll(() => scroll(page)).toBe(0);
+  });
+
+  for (const lang of ["es", "en"] as const) {
+    test(`a 390 px en ${lang} entra en la pantalla y no se superpone`, async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.addInitScript((l) => window.localStorage.setItem("lang", l), lang);
+      await page.goto("/");
+      await expect(page.locator("html")).toHaveAttribute("lang", lang);
+      await expect(enlace(page, lang)).toBeVisible();
+
+      const { caja, otras, pantalla } = await enlace(page, lang).evaluate((el) => {
+        // Todo enlace o elemento con texto propio del pie, salvo el que se mide.
+        const otros = Array.from(document.querySelectorAll("footer *")).filter(
+          (e) =>
+            !el.contains(e) &&
+            (e.tagName === "A" ||
+              Array.from(e.childNodes).some(
+                (n) => n.nodeType === Node.TEXT_NODE && n.textContent?.trim(),
+              )),
+        );
+        return {
+          caja: el.getBoundingClientRect().toJSON() as DOMRect,
+          otras: otros.map((e) => e.getBoundingClientRect().toJSON() as DOMRect),
+          pantalla: document.documentElement.clientWidth,
+        };
+      });
+
+      expect(caja.left).toBeGreaterThanOrEqual(0);
+      expect(caja.right).toBeLessThanOrEqual(pantalla);
+      expect(otras.length).toBeGreaterThan(0);
+      for (const otra of otras) {
+        const separadas =
+          otra.right <= caja.left ||
+          otra.left >= caja.right ||
+          otra.bottom <= caja.top ||
+          otra.top >= caja.bottom;
+        expect(separadas).toBe(true);
+      }
+    });
+  }
+});
+
 test("al elegir un proyecto se muestra el enlace a su sitio", async ({ page }) => {
   await page.goto("/");
   const seccion = page.locator("#projects");
