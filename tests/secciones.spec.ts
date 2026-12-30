@@ -90,7 +90,8 @@ for (const ancho of anchos) {
     }
 
     formas.forEach((forma, i) => expect(forma).not.toBe(formas[i - 1]));
-    expect(formas).toEqual(["step", "circles", "diagonal", "step", "circles"]);
+    // Sin cortes redondeados: solo se alternan escalón y diagonal.
+    expect(formas).toEqual(["step", "diagonal", "step", "diagonal", "step"]);
   });
 
   test(`a ${ancho} px los cortes se mueven sin tapar contenido ni cambiar el alto`, async ({
