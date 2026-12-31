@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Space_Grotesk, Archivo_Black, Space_Mono } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/lib/language-context";
+import { ogImage } from "@/lib/content";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -57,6 +58,7 @@ export const metadata: Metadata = {
     description:
       "Productos web y móviles de punta a punta con React, Next.js, React Native, Node.js y NestJS. MVPs para startups y desarrollo asistido por IA.",
     type: "website",
+    images: [ogImage],
   },
 };
 

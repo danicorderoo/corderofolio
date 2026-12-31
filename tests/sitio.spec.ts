@@ -339,10 +339,11 @@ test.describe("copiar el email", () => {
     test("vuelve a Copiar a los 2 segundos del último toque y la región lo acompaña", async ({
       page,
     }) => {
-      await page.clock.install();
       await page.goto("/");
       await verTarjeta(page);
       await expect(estado(page)).toHaveText("");
+      // El reloj falso se instala con la tarjeta ya visible: antes, traba la animación de entrada.
+      await page.clock.install();
       await page.clock.pauseAt(new Date(Date.now() + 60_000));
 
       const tocar = async () => {

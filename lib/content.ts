@@ -1,5 +1,14 @@
 export type Lang = "es" | "en";
 
+// Vista previa al compartir. Imagen fija: si cambia el rol, hay que regenerar public/og.png.
+// La dirección apunta a producción, como la canónica.
+export const ogImage = {
+  url: "https://corderofolio.vercel.app/og.png",
+  width: 1200,
+  height: 630,
+  alt: "Daniel Cordero — Semi Senior Full-Stack Developer",
+};
+
 export type SkillGroup = {
   icon: string;
   color: string;
