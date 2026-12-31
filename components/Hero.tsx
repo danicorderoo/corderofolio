@@ -151,7 +151,7 @@ export function Hero() {
                 {"\n"}  stack: [<span className="text-accent-teal">{'"Next.js"'}</span>,{" "}
                 <span className="text-accent-teal">{'"React Native"'}</span>,{" "}
                 <span className="text-accent-teal">{'"NestJS"'}</span>],
-                {"\n"}  shipping: [<span className="text-accent-teal">{'"Clubi"'}</span>,{" "}
+                {"\n"}  shipping: [<span className="text-accent-teal">{'"Tildo"'}</span>,{" "}
                 <span className="text-accent-teal">{'"MVPs"'}</span>],
                 {"\n"}  available:{" "}
                 <span className="text-accent-pink">true</span>,
