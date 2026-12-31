@@ -815,6 +815,41 @@ test.describe("volver arriba desde el pie", () => {
   }
 });
 
+test.describe("el primer proyecto se llama Tildo", () => {
+  test.use({ viewport: { width: 1024, height: 768 } });
+
+  for (const lang of ["es", "en"] as const) {
+    test(`en ${lang} dice Tildo y conserva su link y su captura`, async ({ page }) => {
+      await page.addInitScript((l) => window.localStorage.setItem("lang", l), lang);
+      await page.goto("/");
+      await expect(page.locator("html")).toHaveAttribute("lang", lang);
+      const seccion = page.locator("#projects");
+
+      await expect(seccion.getByRole("tab").first()).toContainText("Tildo");
+      await expect(seccion.getByRole("heading", { level: 3 })).toHaveText("Tildo");
+      const captura = seccion.locator("img").first();
+      await expect(captura).toHaveAttribute("alt", `Tildo — ${projects[0].tagline[lang]}`);
+      await expect(captura).toHaveAttribute("src", /url=%2Fprojects%2Fclubi\.png&/);
+      await expect(seccion.getByRole("link", { name: t.projects.visit[lang] })).toHaveAttribute(
+        "href",
+        "https://clubi.org",
+      );
+
+      const codigo = page.locator("#home pre");
+      await expect(codigo).toBeVisible();
+      await expect(codigo).toContainText('shipping: ["Tildo", "MVPs"]');
+
+      // Todo el texto de la página, incluido el de los proyectos ocultos, sin los scripts.
+      const texto = await page.locator("body").evaluate((body) => {
+        const copia = body.cloneNode(true) as HTMLElement;
+        copia.querySelectorAll("script").forEach((s) => s.remove());
+        return copia.textContent ?? "";
+      });
+      expect(texto.replace(/clubi\.org/gi, "")).not.toMatch(/clubi/i);
+    });
+  }
+});
+
 test("al elegir un proyecto se muestra el enlace a su sitio", async ({ page }) => {
   await page.goto("/");
   const seccion = page.locator("#projects");

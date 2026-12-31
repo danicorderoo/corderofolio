@@ -28,7 +28,7 @@ const spaceMono = Space_Mono({
 export const metadata: Metadata = {
   title: "Daniel Cordero — Semi Senior Full-Stack Developer",
   description:
-    "Portafolio de Daniel Cordero, Full-Stack Developer en Buenos Aires: productos web y móviles con React, Next.js, React Native, Node.js y NestJS, MVPs para startups y desarrollo asistido por IA. Creador de Clubi.",
+    "Portafolio de Daniel Cordero, Full-Stack Developer en Buenos Aires: productos web y móviles con React, Next.js, React Native, Node.js y NestJS, MVPs para startups y desarrollo asistido por IA. Creador de Tildo.",
   keywords: [
     "Daniel Cordero",
     "Semi Senior Full-Stack",

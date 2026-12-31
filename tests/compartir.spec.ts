@@ -8,7 +8,7 @@ const paginas = [
     ruta: "/",
     titulo: "Daniel Cordero — Semi Senior Full-Stack Developer",
     descripcion:
-      "Portafolio de Daniel Cordero, Full-Stack Developer en Buenos Aires: productos web y móviles con React, Next.js, React Native, Node.js y NestJS, MVPs para startups y desarrollo asistido por IA. Creador de Clubi.",
+      "Portafolio de Daniel Cordero, Full-Stack Developer en Buenos Aires: productos web y móviles con React, Next.js, React Native, Node.js y NestJS, MVPs para startups y desarrollo asistido por IA. Creador de Tildo.",
     og: {
       "og:title": "Daniel Cordero — Semi Senior Full-Stack Developer",
       "og:description":

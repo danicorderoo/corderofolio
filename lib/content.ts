@@ -173,7 +173,7 @@ export const principles: Principle[] = [
 
 export const projects: Project[] = [
   {
-    title: "Clubi",
+    title: "Tildo",
     tagline: { es: "SaaS propio · gimnasios y clubes", en: "My own SaaS · gyms & clubs" },
     desc: {
       es: "Producto propio: plataforma argentina para gimnasios, estudios, academias y clubes con página web, planes de membresía, reservas con cupo y cobros por Mercado Pago o transferencia, todo en un link que los socios abren desde Instagram o WhatsApp.",
