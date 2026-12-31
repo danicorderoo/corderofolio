@@ -58,7 +58,7 @@ export function Contact() {
 
   return (
     <section id="contact" className="section bg-cream">
-      <SectionCut shape="diagonal" className="text-accent-pink" />
+      <SectionCut shape="step" className="text-bg" />
       <Confetti variant="center" />
 
       <div className="container-app relative z-10">

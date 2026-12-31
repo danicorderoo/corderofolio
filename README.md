@@ -7,6 +7,7 @@ Portafolio personal de **Daniel Cordero**, *Full-Stack Developer* en Buenos Aire
 - **Stack por categorías** — Frontend, Backend & APIs, IA & Agentes, Pagos & integraciones, Bases de datos, Herramientas & rendimiento.
 - **Cómo construyo** — código mantenible, desarrollo asistido por IA, rendimiento & SEO, entregas ágiles.
 - **Diseño Memphis 80s/90s** — maximalismo cálido: secciones de colores alternados con cortes geométricos, bordes gruesos, sombras duras, confetti, stickers rotados y grano de película.
+- **Blog** — sección en la portada y un artículo con dirección propia (`/blog/brokk-software-factory`).
 - **Bilingüe (ES / EN)** — toggle de idioma con persistencia en `localStorage` y autodetección por navegador.
 - **Animaciones suaves** — entradas al hacer scroll y micro-interacciones con Framer Motion.
 - **100% responsivo** — móvil, tablet y desktop, con menú hamburguesa en móvil.
@@ -37,7 +38,8 @@ npm test         # tests con Playwright (requiere npm run build antes)
 ```
 app/
   layout.tsx        # layout raíz, fuentes, metadata, provider de idioma
-  page.tsx          # composición de secciones
+  page.tsx          # composición de secciones de la portada
+  blog/brokk-software-factory/page.tsx  # artículo y sus metadatos
   globals.css       # estilos base + utilidades
 components/
   Navbar.tsx        # navegación fija con toggle de idioma
@@ -45,6 +47,8 @@ components/
   Skills.tsx        # stack por categorías
   Services.tsx      # servicios + principios de ingeniería
   Projects.tsx      # proyectos destacados con highlights técnicos
+  Blog.tsx          # tarjeta del artículo en la portada
+  Article.tsx       # cuerpo del artículo
   Contact.tsx       # canales de contacto
   Footer.tsx        # pie de página
   Reveal.tsx        # helper de animación al hacer scroll

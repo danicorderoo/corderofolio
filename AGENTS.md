@@ -4,7 +4,7 @@ Guidance for coding agents working in this repository. `CLAUDE.md` only imports 
 
 ## Project
 
-Personal portfolio site for Daniel Cordero (single static page, Memphis 80s/90s maximalist design on a dark warm background, bilingual ES/EN). Next.js 14 App Router + TypeScript + Tailwind CSS + Framer Motion + Lucide icons. Deployed on Vercel with no extra config.
+Personal portfolio site for Daniel Cordero (static home page plus a blog article, Memphis 80s/90s maximalist design on a dark warm background, bilingual ES/EN). Next.js 14 App Router + TypeScript + Tailwind CSS + Framer Motion + Lucide icons. Deployed on Vercel with no extra config.
 
 ## Commands
 
@@ -22,7 +22,7 @@ Use npm only (`npm ci`). `package-lock.json` is the single lockfile; do not add 
 
 ## Architecture
 
-The whole site is one page (`app/page.tsx`) that composes section components in order: Navbar → Hero → Skills → Projects → Services → Contact → Footer. Sections are told apart by alternating opaque backgrounds (`bg`, `accent-orange`, `bg-soft`, `accent-pink`, `cream`, `ink`) joined by a `SectionCut`, whose `text-*` class must match the previous section's background. On orange, pink and cream, text placed directly on the background is `text-ink`; cards stay dark with light text.
+The home page (`app/page.tsx`) composes section components in order: Navbar → Hero → Skills → Projects → Services → Blog → Contact → Footer. The only article lives at `app/blog/brokk-software-factory/page.tsx` (Navbar → Article → Footer, its own metadata, listed in `public/sitemap.xml`); outside `/`, Navbar and Footer links point to `/#section`. Sections are told apart by alternating opaque backgrounds (`bg`, `accent-orange`, `bg-soft`, `accent-pink`, `cream`, `ink`) joined by a `SectionCut`, whose `text-*` class must match the previous section's background. On orange, pink and cream, text placed directly on the background is `text-ink`; cards stay dark with light text.
 
 **All content lives in `lib/content.ts`** — texts, skill groups, services, projects, contacts, and the `t` translation object. To change any copy, project, skill, or contact info, edit only that file; components are presentation-only and read from it. Every user-facing string is typed as `{ es: string; en: string }`.
 
@@ -41,6 +41,6 @@ The whole site is one page (`app/page.tsx`) that composes section components in 
 
 ## Conventions
 
-- `pruebas-produccion/` runs against the live site after each deploy. Do not edit it as part of a ticket; keep section ids (`#home`, `#skills`, `#projects`, `#services`, `#contact`) stable, since it checks them.
+- `pruebas-produccion/` runs against the live site after each deploy. Do not edit it as part of a ticket; keep section ids (`#home`, `#skills`, `#projects`, `#services`, `#blog`, `#contact`) stable, since it checks them.
 - Path alias `@/*` maps to the repo root (e.g. `@/lib/content`).
 - Site copy, commit messages, and README are written in Spanish; keep both `es` and `en` fields filled when adding content.

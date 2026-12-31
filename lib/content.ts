@@ -309,12 +309,99 @@ export const contacts = [
   },
 ];
 
+export const article = {
+  path: "/blog/brokk-software-factory",
+  title: {
+    es: "Brokk: mi forma de trabajar con una software factory",
+    en: "Brokk: how I work with a software factory",
+  },
+  summary: {
+    es: "Por qué dejé de avanzar prompt tras prompt y pasé a trabajar con tickets, trazabilidad y validación.",
+    en: "Why I stopped moving forward prompt by prompt and started working with tickets, traceability and validation.",
+  },
+  sections: [
+    {
+      id: "problema",
+      title: { es: "El problema: prompt tras prompt", en: "The problem: prompt after prompt" },
+      body: {
+        es: "Trabajar con IA encadenando un prompt detrás de otro me obligaba a repetir contexto y a seguir cada paso de cerca. Con el tiempo me costaba saber qué había pedido, qué había cambiado y por qué.",
+        en: "Working with AI by chaining one prompt after another forced me to repeat context and watch every step closely. Over time it became hard to tell what I had asked for, what had changed and why.",
+      },
+    },
+    {
+      id: "software-factory",
+      title: { es: "Por qué una software factory", en: "Why a software factory" },
+      body: {
+        es: "Una software factory convierte esa conversación suelta en un proceso: cada trabajo se describe, se aprueba, se construye y se revisa siguiendo los mismos pasos.",
+        en: "A software factory turns that loose conversation into a process: every piece of work is described, approved, built and reviewed through the same steps.",
+      },
+    },
+    {
+      id: "brokk",
+      title: { es: "Qué es Brokk", en: "What Brokk is" },
+      body: {
+        es: "Brokk es la software factory con la que trabajo. Parto de un pedido, lo convierto en un ticket y los agentes avanzan sobre él mientras yo decido qué se aprueba.",
+        en: "Brokk is the software factory I work with. I start from a request, turn it into a ticket, and agents move it forward while I decide what gets approved.",
+      },
+    },
+    {
+      id: "tickets-gastos",
+      title: { es: "Tickets y gastos", en: "Tickets and costs" },
+      body: {
+        es: "Cada tarea vive en un ticket, con su alcance y sus criterios de aceptación. Así también puedo mirar el gasto asociado a cada trabajo y no solo el total.",
+        en: "Each task lives in a ticket, with its scope and acceptance criteria. That also lets me look at the cost of each piece of work, not just the total.",
+      },
+    },
+    {
+      id: "modelos",
+      title: { es: "Distintos modelos", en: "Different models" },
+      body: {
+        es: "No todas las tareas piden lo mismo, así que puedo usar distintos modelos según el trabajo que haya que hacer.",
+        en: "Not every task needs the same thing, so I can use different models depending on the work to be done.",
+      },
+    },
+    {
+      id: "trazabilidad",
+      title: { es: "Trazabilidad y bitácora", en: "Traceability and logbook" },
+      body: {
+        es: "Lo que se decide y lo que se hace queda registrado en una bitácora. Puedo volver sobre un ticket y entender cómo se llegó al resultado.",
+        en: "What gets decided and what gets done is recorded in a logbook. I can go back to a ticket and understand how the result came about.",
+      },
+    },
+    {
+      id: "validacion",
+      title: { es: "Validación con otro modelo", en: "Validation with another model" },
+      body: {
+        es: "El trabajo de un modelo lo valida otro. Esa segunda mirada ayuda a detectar lo que el primero pasó por alto, y la decisión final sigue siendo mía.",
+        en: "One model's work is validated by another. That second look helps catch what the first one missed, and the final call is still mine.",
+      },
+    },
+    {
+      id: "experiencia",
+      title: { es: "Mi experiencia", en: "My experience" },
+      body: {
+        es: "Trabajar así me pide pensar mejor el pedido antes de empezar. A cambio, tengo el proceso más ordenado y sé dónde mirar cuando algo no sale como esperaba.",
+        en: "Working this way asks me to think the request through before starting. In return, the process is more orderly and I know where to look when something doesn't turn out as expected.",
+      },
+    },
+    {
+      id: "cierre",
+      title: { es: "Cierre", en: "Wrapping up" },
+      body: {
+        es: "La IA acelera el trabajo, pero la responsabilidad sigue siendo mía. Brokk es la forma en que intento sostener las dos cosas.",
+        en: "AI speeds up the work, but the responsibility stays mine. Brokk is how I try to hold on to both.",
+      },
+    },
+  ],
+};
+
 export const t = {
   nav: {
     home: { es: "Inicio", en: "Home" },
     skills: { es: "Stack", en: "Stack" },
     projects: { es: "Proyectos", en: "Projects" },
     services: { es: "Servicios", en: "Services" },
+    blog: { es: "Blog", en: "Blog" },
     contact: { es: "Contáctame", en: "Contact" },
     toggleLanguage: { es: "Cambiar idioma", en: "Toggle language" },
   },
@@ -367,6 +454,16 @@ export const t = {
     },
     featured: { es: "Proyecto destacado", en: "Featured project" },
     visit: { es: "Visitar sitio", en: "Visit site" },
+  },
+  blog: {
+    eyebrow: { es: "Blog", en: "Blog" },
+    title: { es: "Lo que escribo", en: "What I write" },
+    subtitle: {
+      es: "Notas sobre cómo trabajo.",
+      en: "Notes on how I work.",
+    },
+    read: { es: "Leer artículo", en: "Read article" },
+    back: { es: "Volver al portafolio", en: "Back to portfolio" },
   },
   contact: {
     eyebrow: { es: "Contacto", en: "Contact" },

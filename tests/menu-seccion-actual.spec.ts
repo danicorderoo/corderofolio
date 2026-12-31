@@ -3,7 +3,7 @@ import { t } from "../lib/content";
 
 const idiomas = ["es", "en"] as const;
 const anchos = [390, 1366] as const;
-const ids = ["home", "skills", "projects", "services", "contact"] as const;
+const ids = ["home", "skills", "projects", "services", "blog", "contact"] as const;
 type Idioma = (typeof idiomas)[number];
 type Id = (typeof ids)[number];
 
@@ -88,7 +88,7 @@ for (const lang of idiomas) {
     test(`a ${ancho} px en ${lang} tocar un enlace deja destacado ese enlace`, async ({ page }) => {
       await abrir(page, lang, ancho);
 
-      for (const id of ["skills", "projects", "services", "contact", "home"] as const) {
+      for (const id of ["skills", "projects", "services", "blog", "contact", "home"] as const) {
         await abrirMenu(page, ancho);
         await page.locator("header").getByRole("link", { name: t.nav[id][lang], exact: true }).click();
         await expect
@@ -148,7 +148,9 @@ test("al agrandar la ventana se recalcula la sección, y el final marca Contacto
 
   // Un poco antes del final ya no vale esa regla; al achicar, Contacto vuelve a pasar la línea.
   await page.evaluate(() => window.scrollBy({ top: -100, behavior: "instant" }));
-  await esperarActual(page, "services");
+  await esperarActual(page, "blog");
+  // Con las entradas animadas todavía en curso, Chromium no ancla el scroll al agrandar.
+  await page.waitForTimeout(1500);
   await page.setViewportSize({ width: 1366, height: 4000 });
   await esperarActual(page, "contact");
 });

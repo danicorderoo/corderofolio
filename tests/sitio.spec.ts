@@ -32,7 +32,7 @@ test("carga la página con todas las secciones y sin errores", async ({ page }) 
 
   expect(respuesta?.status()).toBe(200);
   await expect(page).toHaveTitle(/Daniel Cordero/);
-  for (const id of ["home", "skills", "projects", "services", "contact"]) {
+  for (const id of ["home", "skills", "projects", "services", "blog", "contact"]) {
     await expect(page.locator(`#${id}`)).toBeVisible();
   }
   for (const proyecto of projects) {
@@ -130,7 +130,7 @@ test("en la primera visita en español solo se guarda el idioma elegido", async 
 test.describe("menú en el celular", () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
-  const secciones = ["home", "skills", "projects", "services", "contact"] as const;
+  const secciones = ["home", "skills", "projects", "services", "blog", "contact"] as const;
   type Pagina = import("@playwright/test").Page;
 
   // Los links de escritorio están ocultos en este tamaño: por rol solo aparecen los del menú.
