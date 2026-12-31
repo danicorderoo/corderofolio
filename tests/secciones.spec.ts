@@ -11,6 +11,7 @@ const secciones = [
   { selector: "#skills", fondo: "rgb(255, 133, 82)" },
   { selector: "#projects", fondo: "rgb(44, 34, 44)" },
   { selector: "#services", fondo: "rgb(255, 79, 163)" },
+  { selector: "#blog", fondo: "rgb(34, 26, 34)" },
   { selector: "#contact", fondo: "rgb(247, 239, 224)" },
   { selector: "footer", fondo: "rgb(22, 16, 22)" },
 ];
@@ -67,9 +68,9 @@ test("cada sección y el pie tienen un fondo opaco de la paleta", async ({ page 
 });
 
 for (const ancho of anchos) {
-  test(`a ${ancho} px las 5 uniones tienen corte del color anterior, solapado`, async ({ page }) => {
+  test(`a ${ancho} px las 6 uniones tienen corte del color anterior, solapado`, async ({ page }) => {
     await abrir(page, "es", ancho);
-    await expect(page.locator("[data-cut]")).toHaveCount(5);
+    await expect(page.locator("[data-cut]")).toHaveCount(6);
     const formas: string[] = [];
 
     for (const { selector, anterior } of uniones) {
@@ -91,7 +92,7 @@ for (const ancho of anchos) {
 
     formas.forEach((forma, i) => expect(forma).not.toBe(formas[i - 1]));
     // Sin cortes redondeados: solo se alternan escalón y diagonal.
-    expect(formas).toEqual(["step", "diagonal", "step", "diagonal", "step"]);
+    expect(formas).toEqual(["step", "diagonal", "step", "diagonal", "step", "diagonal"]);
   });
 
   test(`a ${ancho} px los cortes se mueven sin tapar contenido ni cambiar el alto`, async ({
@@ -136,7 +137,7 @@ test("con movimiento reducido los cortes no se mueven", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await abrir(page, "es");
   const inicial = await corrimientos(page);
-  expect(inicial).toHaveLength(5);
+  expect(inicial).toHaveLength(6);
 
   for (const { selector } of uniones) {
     await verUnion(page, selector);
@@ -224,7 +225,7 @@ for (const lang of idiomas) {
 
     test(`a ${ancho} px en ${lang} el menú lleva al comienzo de cada sección`, async ({ page }) => {
       await abrir(page, lang, ancho);
-      const ids = ["skills", "projects", "services", "contact", "home"] as const;
+      const ids = ["skills", "projects", "services", "blog", "contact", "home"] as const;
 
       for (const id of ids) {
         if (ancho < 768) await page.getByRole("button", { name: "Menu", exact: true }).click();

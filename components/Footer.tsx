@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Github, Linkedin, MessageCircle, Mail } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
 import { t } from "@/lib/content";
@@ -12,6 +14,7 @@ const navLinks = [
   { href: "#skills", key: "skills" as const },
   { href: "#projects", key: "projects" as const },
   { href: "#services", key: "services" as const },
+  { href: "#blog", key: "blog" as const },
   { href: "#contact", key: "contact" as const },
 ];
 
@@ -44,6 +47,8 @@ const socials = [
 
 export function Footer() {
   const { lang } = useLanguage();
+  const home = usePathname() === "/";
+  const base = home ? "" : "/";
   // Se lee al montar: el HTML estático traería el año de publicación.
   const [year, setYear] = useState<number>();
 
@@ -51,21 +56,22 @@ export function Footer() {
 
   return (
     <footer className="relative bg-ink pt-20 sm:pt-28">
-      <SectionCut shape="step" className="text-cream" />
+      {/* El corte lleva el color de lo que hay arriba: Contacto o el artículo. */}
+      <SectionCut shape="diagonal" className={home ? "text-cream" : "text-bg"} />
       <Confetti variant="footer" />
 
       <div className="container-app relative z-10">
         <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:gap-y-10 lg:grid-cols-[1.7fr_1fr_1fr] lg:gap-12">
           {/* Brand */}
           <div className="col-span-2 max-w-sm lg:col-span-1">
-            <a href="#home" className="flex items-center gap-3">
+            <Link href={`${base}#home`} className="flex items-center gap-3">
               <span className="grid h-10 w-10 -rotate-3 place-items-center border-2 border-ink bg-accent-yellow font-display text-sm text-ink shadow-hard-sm">
                 DC
               </span>
               <span className="font-display text-base uppercase">
                 Daniel Cordero
               </span>
-            </a>
+            </Link>
             <p className="mt-4 text-sm leading-relaxed text-cream-dim sm:mt-5">
               {t.footer.tagline[lang]}
             </p>
@@ -86,12 +92,12 @@ export function Footer() {
             <ul className="space-y-2.5">
               {navLinks.map((link) => (
                 <li key={link.href}>
-                  <a
-                    href={link.href}
+                  <Link
+                    href={`${base}${link.href}`}
                     className="text-sm text-cream/70 transition-colors hover:text-accent-pink"
                   >
                     {t.nav[link.key][lang]}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -125,7 +131,7 @@ export function Footer() {
         {/* Back to top */}
         <div className="mt-8 sm:mt-10">
           <a
-            href="#home"
+            href={home ? "#home" : "#top"}
             className="text-sm text-cream/70 transition-colors hover:text-accent-pink"
           >
             {t.footer.backToTop[lang]}

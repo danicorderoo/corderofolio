@@ -48,7 +48,7 @@ test("robots.txt permite indexar todo y señala el sitemap", async ({ request })
   expect(lineas.filter((linea) => /^disallow\s*:\s*[^\s#]/i.test(linea))).toEqual([]);
 });
 
-test("sitemap.xml es XML válido con la página principal como única entrada", async ({ page, request }) => {
+test("sitemap.xml es XML válido con la portada y el artículo", async ({ page, request }) => {
   const respuesta = await request.get("/sitemap.xml");
 
   expect(respuesta.status()).toBe(200);
@@ -69,6 +69,6 @@ test("sitemap.xml es XML válido con la página principal como única entrada", 
     errores: 0,
     raiz: "urlset",
     espacio: "http://www.sitemaps.org/schemas/sitemap/0.9",
-    locs: [`${sitio}/`],
+    locs: [`${sitio}/`, `${sitio}/blog/brokk-software-factory`],
   });
 });
